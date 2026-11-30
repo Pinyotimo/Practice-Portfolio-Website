@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CERTIFICATIONS,
@@ -13,6 +13,7 @@ import {
   SOCIAL_LINKS,
   TECH_CATEGORIES,
 } from '../data/portfolio';
+import { usePrefersReducedMotion } from '../hooks/useDeviceHints';
 import './Cv.css';
 
 /* "https://www.linkedin.com/in/x/" → "linkedin.com/in/x" — readable on paper. */
@@ -36,13 +37,203 @@ const skillLine = (category) =>
 const PHONES = CONTACT_DETAILS.filter((c) => c.label === 'Phone' || c.label === 'WhatsApp');
 const PROFILES = SOCIAL_LINKS.filter((s) => s.id === 'linkedin' || s.id === 'github');
 
-function Section({ title, children }) {
-  return (
-    <section className="cv__section">
-      <h2 className="cv__heading">{title}</h2>
-      {children}
-    </section>
-  );
+/* The CV's sections, once. The document body and the mobile section menu
+   are both built from this list, so they cannot drift apart. `nav` is the
+   short label for the menu chip. */
+const SECTIONS = [
+  {
+    id: 'summary',
+    title: 'Professional summary',
+    nav: 'Summary',
+    render: () => <p>{CV.summary}</p>,
+  },
+  {
+    id: 'experience',
+    title: 'Experience',
+    nav: 'Experience',
+    render: () =>
+      POSITIONS.map((role) => (
+        <div key={role.id} className="cv__entry">
+          <div className="cv__entry-head">
+            <h3>
+              {role.role} — <span>{role.company}</span>
+            </h3>
+            <span className="cv__date">{role.period}</span>
+          </div>
+          {role.desc && <p>{role.desc}</p>}
+          {role.highlights?.length > 0 && (
+            <ul className="cv__bullets">
+              {role.highlights.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )),
+  },
+  {
+    id: 'hackathons',
+    title: 'Hackathons & awards',
+    nav: 'Awards',
+    render: () => (
+      <ul className="cv__bullets cv__bullets--loose">
+        {HACKATHONS.map((hack) => (
+          <li key={hack.id}>
+            <strong>{hack.project}</strong> — {hack.event}
+            {hack.result && <em className="cv__result"> ({hack.result})</em>}
+            {hack.period && <span className="cv__date-inline"> · {hack.period}</span>}
+            {/* Projects listed below get their full write-up there. */}
+            {!ON_CV.has(hack.project.toLowerCase()) && (
+              <>
+                <br />
+                {hack.desc}
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: 'projects',
+    title: 'Selected projects',
+    nav: 'Projects',
+    render: () => (
+      <>
+        {CV_PROJECTS.map((project) => (
+          <div key={project.id} className="cv__entry">
+            <div className="cv__entry-head">
+              <h3>
+                {project.title} — <span>{project.type}</span>
+              </h3>
+              {project.href && (
+                <a className="cv__date" href={project.href}>
+                  {bareUrl(project.href)}
+                </a>
+              )}
+            </div>
+            <p>{project.desc}</p>
+            <p className="cv__stack">
+              <strong>Stack:</strong> {project.stack.join(', ')}
+            </p>
+          </div>
+        ))}
+        <p className="cv__more">
+          {PROJECTS.length - CV_PROJECTS.length} more projects at{' '}
+          <a href={SITE.url}>{bareUrl(SITE.url)}</a>
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'skills',
+    title: 'Technical skills',
+    nav: 'Skills',
+    render: () => (
+      <dl className="cv__skills">
+        {TECH_CATEGORIES.map((category) => (
+          <div key={category.heading}>
+            <dt>{category.heading}</dt>
+            <dd>{skillLine(category)}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Also</dt>
+          <dd>{SKILLS.map((skill) => skill.title).join(' · ')}</dd>
+        </div>
+      </dl>
+    ),
+  },
+  {
+    id: 'education',
+    title: 'Education & training',
+    nav: 'Education',
+    render: () =>
+      EDUCATION.map((item) => (
+        <div key={item.institution} className="cv__entry cv__entry--tight">
+          <div className="cv__entry-head">
+            <h3>
+              {item.title} — <span>{item.institution}</span>
+            </h3>
+            <span className="cv__date">{item.label}</span>
+          </div>
+        </div>
+      )),
+  },
+  {
+    /* Certificates that come with a course are already under Education. */
+    id: 'certifications',
+    title: 'Certifications',
+    nav: 'Certificates',
+    render: () => (
+      <ul className="cv__columns">
+        {CERTIFICATIONS.map((cert) => (
+          <li key={cert.text}>
+            <a href={cert.link}>{cert.text}</a>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: 'soft-skills',
+    title: 'Soft skills',
+    nav: 'Soft skills',
+    render: () => <p>{CV.softSkills.join(' · ')}</p>,
+  },
+  {
+    id: 'references',
+    title: 'References',
+    nav: 'References',
+    render: () => (
+      <ul className="cv__refs">
+        {CV.references.map((ref) => (
+          <li key={ref.email}>
+            <strong>{ref.name}</strong>
+            <span>{ref.role}</span>
+            <a href={`mailto:${ref.email}`}>{ref.email}</a>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+];
+
+const sectionDomId = (id) => `cv-${id}`;
+
+/* Tracks which section is under the sticky bar, for the menu highlight:
+   the last section whose top has scrolled past the bar. */
+function useActiveSection() {
+  const [active, setActive] = useState(SECTIONS[0].id);
+
+  useEffect(() => {
+    const LINE = 130;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = SECTIONS[0].id;
+      for (const section of SECTIONS) {
+        const node = document.getElementById(sectionDomId(section.id));
+        if (node && node.getBoundingClientRect().top <= LINE) current = section.id;
+      }
+      /* The last section can be too short to reach the line. */
+      setActive(atBottom ? SECTIONS[SECTIONS.length - 1].id : current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return [active, setActive];
 }
 
 /**
@@ -50,6 +241,10 @@ function Section({ title, children }) {
  * print dialog; print styles turn the page into a clean A4 document.
  */
 export default function Cv() {
+  const reduced = usePrefersReducedMotion();
+  const [active, setActive] = useActiveSection();
+  const navRef = useRef(null);
+
   useEffect(() => {
     const previous = document.title;
     /* Browsers use the title as the default PDF file name. */
@@ -59,15 +254,51 @@ export default function Cv() {
     };
   }, []);
 
+  /* Keep the current chip in view as the menu follows the page. */
+  useEffect(() => {
+    const nav = navRef.current;
+    const chip = nav?.querySelector('[aria-current="true"]');
+    if (!nav || !chip) return;
+    nav.scrollTo({
+      left: chip.offsetLeft - (nav.clientWidth - chip.offsetWidth) / 2,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  }, [active, reduced]);
+
+  const jumpTo = (event, id) => {
+    event.preventDefault();
+    setActive(id);
+    document
+      .getElementById(sectionDomId(id))
+      ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  };
+
   return (
     <div className="cv-page">
-      <div className="cv-toolbar">
-        <Link to="/" className="cv-toolbar__back">
-          <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back to portfolio
-        </Link>
-        <button type="button" className="cv-toolbar__print" onClick={() => window.print()}>
-          <i className="fa-solid fa-download" aria-hidden="true" /> Download PDF
-        </button>
+      <div className="cv-bar">
+        <div className="cv-toolbar">
+          <Link to="/" className="cv-toolbar__back">
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back
+            <span className="cv-toolbar__more"> to portfolio</span>
+          </Link>
+          <button type="button" className="cv-toolbar__print" onClick={() => window.print()}>
+            <i className="fa-solid fa-download" aria-hidden="true" /> Download PDF
+          </button>
+        </div>
+
+        <nav className="cv-nav" aria-label="CV sections" ref={navRef}>
+          {SECTIONS.map(({ id, nav }) => (
+            <a
+              key={id}
+              href={`#${sectionDomId(id)}`}
+              className="cv-nav__link"
+              aria-current={active === id ? 'true' : undefined}
+              onClick={(event) => jumpTo(event, id)}
+            >
+              {nav}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <article className="cv" aria-label={`${SITE.name} — CV`}>
@@ -96,129 +327,19 @@ export default function Cv() {
           </ul>
         </header>
 
-        <Section title="Professional summary">
-          <p>{CV.summary}</p>
-        </Section>
-
-        <Section title="Experience">
-          {POSITIONS.map((role) => (
-            <div key={role.id} className="cv__entry">
-              <div className="cv__entry-head">
-                <h3>
-                  {role.role} — <span>{role.company}</span>
-                </h3>
-                <span className="cv__date">{role.period}</span>
-              </div>
-              {role.desc && <p>{role.desc}</p>}
-              {role.highlights?.length > 0 && (
-                <ul className="cv__bullets">
-                  {role.highlights.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </Section>
-
-        <Section title="Hackathons & awards">
-          <ul className="cv__bullets cv__bullets--loose">
-            {HACKATHONS.map((hack) => (
-              <li key={hack.id}>
-                <strong>{hack.project}</strong> — {hack.event}
-                {hack.result && <em className="cv__result"> ({hack.result})</em>}
-                {hack.period && <span className="cv__date-inline"> · {hack.period}</span>}
-                {/* Projects listed below get their full write-up there. */}
-                {!ON_CV.has(hack.project.toLowerCase()) && (
-                  <>
-                    <br />
-                    {hack.desc}
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="Selected projects">
-          {CV_PROJECTS.map((project) => (
-            <div key={project.id} className="cv__entry">
-              <div className="cv__entry-head">
-                <h3>
-                  {project.title} — <span>{project.type}</span>
-                </h3>
-                {project.href && (
-                  <a className="cv__date" href={project.href}>
-                    {bareUrl(project.href)}
-                  </a>
-                )}
-              </div>
-              <p>{project.desc}</p>
-              <p className="cv__stack">
-                <strong>Stack:</strong> {project.stack.join(', ')}
-              </p>
-            </div>
-          ))}
-          <p className="cv__more">
-            {PROJECTS.length - CV_PROJECTS.length} more projects at{' '}
-            <a href={SITE.url}>{bareUrl(SITE.url)}</a>
-          </p>
-        </Section>
-
-        <Section title="Technical skills">
-          <dl className="cv__skills">
-            {TECH_CATEGORIES.map((category) => (
-              <div key={category.heading}>
-                <dt>{category.heading}</dt>
-                <dd>{skillLine(category)}</dd>
-              </div>
-            ))}
-            <div>
-              <dt>Also</dt>
-              <dd>{SKILLS.map((skill) => skill.title).join(' · ')}</dd>
-            </div>
-          </dl>
-        </Section>
-
-        <Section title="Education & training">
-          {EDUCATION.map((item) => (
-            <div key={item.institution} className="cv__entry cv__entry--tight">
-              <div className="cv__entry-head">
-                <h3>
-                  {item.title} — <span>{item.institution}</span>
-                </h3>
-                <span className="cv__date">{item.label}</span>
-              </div>
-            </div>
-          ))}
-        </Section>
-
-        {/* Certificates that come with a course are already under Education. */}
-        <Section title="Certifications">
-          <ul className="cv__columns">
-            {CERTIFICATIONS.map((cert) => (
-              <li key={cert.text}>
-                <a href={cert.link}>{cert.text}</a>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="Soft skills">
-          <p>{CV.softSkills.join(' · ')}</p>
-        </Section>
-
-        <Section title="References">
-          <ul className="cv__refs">
-            {CV.references.map((ref) => (
-              <li key={ref.email}>
-                <strong>{ref.name}</strong>
-                <span>{ref.role}</span>
-                <a href={`mailto:${ref.email}`}>{ref.email}</a>
-              </li>
-            ))}
-          </ul>
-        </Section>
+        {SECTIONS.map(({ id, title, render }) => (
+          <section
+            key={id}
+            id={sectionDomId(id)}
+            className="cv__section"
+            aria-labelledby={`${sectionDomId(id)}-heading`}
+          >
+            <h2 id={`${sectionDomId(id)}-heading`} className="cv__heading">
+              {title}
+            </h2>
+            {render()}
+          </section>
+        ))}
       </article>
     </div>
   );

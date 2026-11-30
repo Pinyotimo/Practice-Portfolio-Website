@@ -306,7 +306,7 @@ export const HERO = {
   heading: 'Hi, I’m',
   highlight: 'Steve',
   lead:
-    'Software engineer and Computer Science student at The Co-operative University of Kenya, based in Nairobi. I build end-to-end products — event and farming platforms, explainable AI, FinOps tools — with clear interfaces and honest limits.',
+    'I’m a Computer Science student at The Co-operative University of Kenya. I build web apps and AI tools, I’ve shipped software to production for clients, and I’ve pitched and presented my projects at hackathons.',
   /* Headline tools (About's code card shows the first three). TECH names. */
   tools: ['React', 'TypeScript', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL'],
   /* Every tool from the Core tech tab, in tab order, once each — the

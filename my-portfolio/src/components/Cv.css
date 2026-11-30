@@ -1,11 +1,23 @@
 /* The CV is a document, not a themed page: fixed ink on paper in every
    theme, so what you see is what prints. */
 
+/* The site-wide scroll padding is sized for the portfolio header; the CV has
+   its own sticky bar and sets its own offset (scroll-margin on sections). */
+html:has(.cv-page) {
+  scroll-padding-top: 0;
+}
+
 .cv-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 1.25rem 1rem 3rem;
   background: #e9e8e4;
   color: #1a1a1a;
+}
+
+.cv-bar {
+  max-width: 210mm;
+  margin: 0 auto 1rem;
 }
 
 .cv-toolbar {
@@ -13,8 +25,12 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  max-width: 210mm;
-  margin: 0 auto 1rem;
+}
+
+/* Section menu: a small-screen aid, so the paper layout stays untouched on
+   desktop and in print. */
+.cv-nav {
+  display: none;
 }
 
 .cv-toolbar__back {
@@ -251,35 +267,228 @@
 
 @media (max-width: 640px) {
   .cv-page {
-    padding: 0.75rem 0 2rem;
+    padding: 0 0 2.5rem;
+  }
+
+  /* Back, download and the section menu stay under the thumb while the
+     document scrolls. */
+  .cv-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    max-width: none;
+    margin: 0;
+    background: rgb(233 232 228 / 0.94);
+    border-bottom: 1px solid #d3d1c9;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
   }
 
   .cv-toolbar {
-    padding: 0 0.75rem;
+    padding: 0.5rem 0.75rem;
   }
 
+  .cv-toolbar__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-right: 0.5rem;
+  }
+
+  .cv-toolbar__more {
+    display: none;
+  }
+
+  .cv-toolbar__print {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .cv-nav {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0 0.75rem 0.55rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .cv-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cv-nav__link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.85rem;
+    border: 1px solid #cfccc2;
+    border-radius: 999px;
+    background: #f6f5f1;
+    color: #333;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cv-nav__link[aria-current='true'] {
+    border-color: #1a1a1a;
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  .cv-nav__link:focus-visible {
+    outline: 2px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+
+  /* The paper becomes a full-width reading column. */
   .cv {
-    padding: 1.5rem 1.1rem;
-    font-size: 10.5pt;
+    margin-top: 0.75rem;
+    padding: 1.5rem 1.15rem 2rem;
+    border-radius: 14px 14px 0 0;
+    box-shadow: none;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .cv__name {
+    font-size: 1.65rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cv__headline {
+    margin-top: 0.4rem !important;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  /* Contact: one tappable row per item instead of a wrapping dotted line. */
+  .cv__contact {
+    flex-direction: column;
+    margin-top: 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  .cv__contact li {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.5rem;
+    border-top: 1px solid #ecebe6;
+  }
+
+  .cv__contact li:not(:last-child)::after {
+    content: none;
+  }
+
+  .cv__contact a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+
+  .cv__section {
+    margin-top: 1.5rem;
+    /* Land below the sticky bar when a menu chip is tapped. */
+    scroll-margin-top: 7rem;
+  }
+
+  .cv__heading {
+    padding: 0 0 0.35rem 0.65rem;
+    border-bottom: 1px solid #ddd;
+    border-left: 3px solid #1a1a1a;
+    font-size: 0.95rem;
+  }
+
+  .cv__entry + .cv__entry {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #efeee9;
+  }
+
+  .cv__entry--tight + .cv__entry--tight {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
   }
 
   .cv__entry-head {
     flex-direction: column;
-    gap: 0;
+    align-items: flex-start;
+    gap: 0.3rem;
   }
 
-  .cv__skills div,
-  .cv__refs {
+  .cv__entry-head h3 {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  /* Dates and links become small pills under the title; wrapping allowed so
+     a long URL can never push the page sideways. */
+  .cv__date {
+    max-width: 100%;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: #f1f0eb;
+    font-size: 0.8rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .cv__date-inline {
+    white-space: normal;
+  }
+
+  .cv__bullets {
+    padding-left: 1.2rem;
+  }
+
+  .cv__bullets li + li {
+    margin-top: 0.25rem;
+  }
+
+  .cv__stack {
+    font-size: 0.85rem;
+  }
+
+  .cv__skills {
+    gap: 0.75rem;
+  }
+
+  .cv__skills div {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
 
-  .cv__skills div + div {
-    margin-top: 0.3rem;
+  .cv__skills dt {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #555;
   }
 
   .cv__columns {
     columns: 1;
+  }
+
+  .cv__columns li + li {
+    margin-top: 0.3rem;
+  }
+
+  .cv__refs {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .cv__refs li {
+    gap: 0.1rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #e4e2db;
+    border-radius: 10px;
+    background: #faf9f6;
   }
 }
 
@@ -300,7 +509,7 @@
     background: #fff;
   }
 
-  .cv-toolbar {
+  .cv-bar {
     display: none;
   }
 
