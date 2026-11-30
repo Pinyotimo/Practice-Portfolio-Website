@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Fallback scene — the same composition as the WebGL hero, drawn in SVG.
-   Shown when WebGL is unavailable, when the visitor prefers reduced motion,
-   or on very small screens. Decorative: the DOM hero carries every word.
+   Hero scene — an isometric tile cluster drawn in SVG. Static and tiny, so
+   it adds nothing to load time. Decorative: the DOM hero carries every word.
    ========================================================================== */
 
 import { useMemo } from 'react';

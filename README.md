@@ -12,7 +12,6 @@
   <img src="https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite 8">
   <img src="https://img.shields.io/badge/Framer_Motion-animation-0055ff?style=flat-square" alt="Framer Motion">
-  <img src="https://img.shields.io/badge/Three.js-hero_scene-000000?style=flat-square&logo=threedotjs" alt="Three.js">
   <img src="https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel" alt="Deployed on Vercel">
 </p>
 

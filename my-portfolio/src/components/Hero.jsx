@@ -9,7 +9,7 @@ import {
 } from 'framer-motion';
 import { EASE } from '../lib/motion';
 import { ALL_CERTIFICATES, HACKATHONS, HERO, PROJECTS, SITE } from '../data/portfolio';
-import HeroSceneLayer from './kokonutui/hero-scene-layer';
+import HeroSceneFallback from './kokonutui/hero-scene-fallback';
 import './Hero.css';
 
 /* Counted from the same data the rest of the page renders. */
@@ -143,7 +143,7 @@ export default function Hero() {
       animate="show"
     >
       <HeroBackdrop />
-      <HeroSceneLayer />
+      <HeroSceneFallback />
       <div className="container container--wide hero__grid">
         <motion.div className="hero__figure" variants={rise(0.05)}>
           {/* Slowly turning dashed orbit with a travelling dot */}

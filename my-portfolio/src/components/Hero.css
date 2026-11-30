@@ -381,31 +381,16 @@
    Every colour is a theme token, so the whole layer re-tints per theme.
    ========================================================================== */
 
-/* --- WebGL / fallback scene layer --------------------------------------- */
+/* --- Hero scene layer --------------------------------------- */
 
 .hero-scene {
     position: absolute;
     inset: 0;
     z-index: 0;
-    /* Horizontal only: the WebGL field leans with the pointer and its drawn
-       bounds exceed the layout box. */
+    /* Horizontal only: the drawn bounds can exceed the layout box. */
     overflow-x: clip;
     overflow-y: visible;
     pointer-events: none;
-}
-
-/* The canvas itself takes the pointer so the field can be turned by hand.
-   The wrapper stays out of the hit-test path for everything else. */
-.hero-scene__canvas {
-    width: 100% !important;
-    height: 100% !important;
-    display: block;
-    pointer-events: auto;
-    cursor: grab;
-}
-
-.hero-scene__canvas:active {
-    cursor: grabbing;
 }
 
 .hero-scene__svg {
