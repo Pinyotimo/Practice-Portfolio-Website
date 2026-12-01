@@ -45,9 +45,11 @@ function ToolMarquee({ tools }) {
   );
 }
 
+/* Slide only — no fade from opacity 0. The hero copy is the mobile LCP, and
+   the browser doesn't count an invisible element as painted. */
 const rise = (delay) => ({
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, delay, ease: EASE } },
+  hidden: { y: 22 },
+  show: { y: 0, transition: { duration: 0.55, delay, ease: EASE } },
 });
 
 const ROLE_INTERVAL = 2800;

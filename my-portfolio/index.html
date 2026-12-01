@@ -87,6 +87,14 @@
         }
       })();
     </script>
+
+    <!-- Vercel Web Analytics, written into the HTML (not injected by React)
+         so crawlers and audit tools can see it. Needs Analytics enabled for
+         the project in the Vercel dashboard. -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <div id="root">{{site.snapshot}}</div>

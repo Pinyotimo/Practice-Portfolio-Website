@@ -442,16 +442,6 @@
     mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }
 
-/* The drifting orbs are larger than the hero; clip them so they never
-   widen the page. */
-.hero__orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.5;
-    will-change: transform;
-}
-
 .hero__grid-dots {
     position: absolute;
     inset: 0;
@@ -465,7 +455,8 @@
 .hero__orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(70px);
+    /* A radial fade instead of filter: blur(70px) — same soft glow, but a
+       blur over three large moving layers is very costly on phones. */
     opacity: 0.5;
     will-change: transform;
 }
@@ -477,7 +468,7 @@
     height: 42vmax;
     max-width: 640px;
     max-height: 640px;
-    background: var(--accent-soft-2);
+    background: radial-gradient(closest-side, var(--accent-soft-2), transparent);
     animation: orb-drift-a 22s var(--ease-in-out) infinite alternate;
 }
 
@@ -488,7 +479,7 @@
     height: 36vmax;
     max-width: 560px;
     max-height: 560px;
-    background: var(--rust-soft);
+    background: radial-gradient(closest-side, var(--rust-soft), transparent);
     opacity: 0.9;
     animation: orb-drift-b 26s var(--ease-in-out) infinite alternate;
 }
@@ -500,7 +491,7 @@
     height: 22vmax;
     max-width: 340px;
     max-height: 340px;
-    background: var(--accent-soft);
+    background: radial-gradient(closest-side, var(--accent-soft), transparent);
     animation: orb-drift-c 18s var(--ease-in-out) infinite alternate;
 }
 
