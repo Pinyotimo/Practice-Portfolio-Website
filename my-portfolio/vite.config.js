@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { ABOUT, CONTACT_DETAILS, EDUCATION, EXPERIENCE, HACKATHONS, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
+import { ABOUT, CERTIFICATIONS, CONTACT_DETAILS, EDUCATION, EXPERIENCE, HACKATHONS, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
 import { THEMES } from './src/theme/themes.js'
 
 const escapeHtml = (text) =>
@@ -68,9 +68,10 @@ const snapshotHtml = () => {
 <p>${escapeHtml(HERO.lead)}</p>
 <nav><ul>${NAV_LINKS.map((l) => li(l.label, `/#${l.id}`)).join('')}${li('Curriculum vitae (CV)', SITE.cvUrl)}</ul></nav></header>
 <main><section><h2>About</h2><p>${escapeHtml(SITE.description)}</p><p>${escapeHtml(ABOUT.body)}</p>
-<p>${escapeHtml(`Based in ${SITE.location}. ${HERO.kicker}.`)} Tools: ${escapeHtml(HERO.tools.join(', '))}.</p></section>
+<p>${escapeHtml(`${SITE.name} is a ${SITE.role.toLowerCase()} based in ${SITE.location}, building web apps, AI tools and automation for clients and teams in Nairobi and Kenya. ${HERO.kicker}.`)} Tools: ${escapeHtml(HERO.tools.join(', '))}.</p></section>
 <section><h2>Experience and hackathons</h2><ul>${EXPERIENCE.map((e) => li(`${e.role}, ${e.company} (${e.period}): ${e.desc}`)).join('')}${HACKATHONS.map((h) => li(`${h.event}, ${h.project} (${h.period}): ${h.result}. ${h.desc}`)).join('')}</ul></section>
 <section><h2>Skills</h2><ul>${SKILLS.map((k) => li(`${k.title}: ${k.desc}`)).join('')}</ul></section>
+<section><h2>Certifications</h2><ul>${CERTIFICATIONS.map((c) => li(`${c.text} (${c.area})`)).join('')}</ul></section>
 <section><h2>Education</h2><ul>${EDUCATION.map((e) => li(`${e.title}, ${e.institution}`)).join('')}</ul></section>
 <section><h2>Services</h2><ul>${SERVICES.map((s) => li(`${s.title}: ${s.desc}`)).join('')}</ul></section>
 <section><h2>Projects</h2><ul>${PROJECTS.map((p) => `<li><a href="${escapeHtml(p.href)}">${escapeHtml(p.title)}</a><img src="${escapeHtml(p.img)}" width="${p.imgWidth}" height="${p.imgHeight}" alt="${escapeHtml(`Screenshot of ${p.title}`)}" loading="lazy"> ${escapeHtml(p.desc)}</li>`).join('')}</ul></section>
