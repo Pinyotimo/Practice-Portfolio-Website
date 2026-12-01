@@ -93,7 +93,10 @@ const RAW_TOKENS = {
 function siteMeta() {
   return {
     name: 'site-meta',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      /* /_vercel/insights/script.js only exists on Vercel, so the dev server
+         would log a 404 for it. */
+      if (ctx.server) html = html.replace(/<script defer src="\/_vercel\/insights\/script\.js"><\/script>\s*/, '')
       return html.replace(/\{\{([\w.]+)\}\}/g, (token, key) => {
         if (key in RAW_TOKENS) return RAW_TOKENS[key]
         if (key in TOKENS) return escapeHtml(TOKENS[key])
