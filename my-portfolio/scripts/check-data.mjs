@@ -113,6 +113,8 @@ for (const p of PROJECTS) {
   checkAsset(`PROJECTS "${p.title}" img`, p.img);
   checkAsset(`PROJECTS "${p.title}" small img`, smallImage(p.img));
 }
+const metaLength = SITE.metaDescription.length;
+if (metaLength < 120 || metaLength > 160) fail('SITE.metaDescription', `is ${metaLength} characters; search snippets want 120–160`);
 checkAsset('SITE.photo', SITE.photo);
 checkAsset('SITE.photo (512px)', SITE.photo.replace(/\.webp$/, '-512.webp'));
 checkAsset('SITE.ogImage', SITE.ogImage);

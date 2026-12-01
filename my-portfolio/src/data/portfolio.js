@@ -20,6 +20,10 @@ export const SITE = {
   photo: '/Images/profile-photo.webp',
   ogImage: '/Images/profile-photo-og.jpg',
   title: 'Stephen Oduor — Software Engineer in Nairobi, Kenya',
+  /* Search snippet / link preview: keep to 120–160 characters (checked by
+     check:data). `description` below is the long form used on the CV. */
+  metaDescription:
+    'Stephen Oduor is a full-stack software engineer in Nairobi, Kenya, building React, Node.js and AI-assisted web apps. See projects and download his CV.',
   description:
     'Software engineer and Computer Science undergraduate in Nairobi. I build full-stack web applications, AI-assisted products, automation systems and data-rich prototypes across web, infrastructure and real-time workflows.',
 };
