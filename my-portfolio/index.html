@@ -67,33 +67,15 @@
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     </noscript>
 
-    <script>
-      /* Stamp the theme before first paint so the page never flashes the
+    <!-- Stamps the theme before first paint so the page never flashes the
          wrong background. The id → mode map is filled in from
-         src/theme/themes.js at build time (vite.config.js). */
-      (function () {
-        try {
-          var modes = {{theme.modes}};
-          var stored = localStorage.getItem('st-theme');
-          var theme = modes[stored]
-            ? stored
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.style.colorScheme = modes[theme];
-        } catch (error) {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-    </script>
+         src/theme/themes.js at build time (vite.config.js). -->
+    <script>(function(){try{var m={{theme.modes}},s=localStorage.getItem("st-theme"),t=m[s]?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=m[t]}catch(e){document.documentElement.dataset.theme="light"}})()</script>
 
     <!-- Vercel Web Analytics, written into the HTML (not injected by React)
          so crawlers and audit tools can see it. Needs Analytics enabled for
          the project in the Vercel dashboard. -->
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
+    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>

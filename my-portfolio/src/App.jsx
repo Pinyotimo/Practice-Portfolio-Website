@@ -6,12 +6,9 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Footer from './components/Footer';
 import Thanks from './components/Thanks';
-/* Below the fold: split out so the hero (the mobile LCP) isn't waiting on
-   the charts and project grid to download and parse. */
-const Impact = lazy(() => import('./components/Impact'));
-const Services = lazy(() => import('./components/Services'));
-const Projects = lazy(() => import('./components/Projects'));
-const Contact = lazy(() => import('./components/Contact'));
+/* Below the fold: one lazy chunk, so the hero isn't waiting on the charts
+   and project grid. */
+const BelowFold = lazy(() => import('./components/BelowFold'));
 /* Only CV visitors download the CV page and its print styles. */
 const Cv = lazy(() => import('./components/Cv'));
 
@@ -26,10 +23,7 @@ function Home() {
         <Hero />
         <About />
         <Suspense fallback={null}>
-          <Impact />
-          <Services />
-          <Projects />
-          <Contact />
+          <BelowFold />
         </Suspense>
       </main>
       <Footer />
