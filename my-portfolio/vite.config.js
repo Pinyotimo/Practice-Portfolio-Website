@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { CONTACT_DETAILS, EDUCATION, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SOCIAL_LINKS } from './src/data/portfolio.js'
+import { ABOUT, CONTACT_DETAILS, EDUCATION, EXPERIENCE, HACKATHONS, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
 import { THEMES } from './src/theme/themes.js'
 
 const escapeHtml = (text) =>
@@ -28,7 +28,13 @@ const personJsonLd = {
   jobTitle: SITE.role,
   description: SITE.description,
   email: `mailto:${SITE.email}`,
-  address: { '@type': 'PostalAddress', addressLocality: SITE.location },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.location.split(',')[0].trim(),
+    addressCountry: 'KE',
+  },
+  homeLocation: { '@type': 'Place', name: SITE.location },
+  areaServed: [{ '@type': 'City', name: 'Nairobi' }, { '@type': 'Country', name: 'Kenya' }],
   alumniOf: EDUCATION.filter((item) => item.kind === 'degree').map((item) => ({
     '@type': 'EducationalOrganization',
     name: item.institution,
@@ -60,12 +66,16 @@ const snapshotHtml = () => {
 <header><h1>${escapeHtml(`${SITE.name} — ${SITE.role} in ${SITE.location}`)}</h1>
 <p>${escapeHtml(HERO.lead)}</p>
 <nav><ul>${NAV_LINKS.map((l) => li(l.label, `/#${l.id}`)).join('')}${li('Curriculum vitae (CV)', SITE.cvUrl)}</ul></nav></header>
-<main><section><h2>About</h2><p>${escapeHtml(SITE.description)}</p>
-<p>Tools: ${escapeHtml(HERO.tools.join(', '))}.</p></section>
+<main><section><h2>About</h2><p>${escapeHtml(SITE.description)}</p><p>${escapeHtml(ABOUT.body)}</p>
+<p>${escapeHtml(`Based in ${SITE.location}. ${HERO.kicker}.`)} Tools: ${escapeHtml(HERO.tools.join(', '))}.</p></section>
+<section><h2>Experience and hackathons</h2><ul>${EXPERIENCE.map((e) => li(`${e.role}, ${e.company} (${e.period}): ${e.desc}`)).join('')}${HACKATHONS.map((h) => li(`${h.event}, ${h.project} (${h.period}): ${h.result}. ${h.desc}`)).join('')}</ul></section>
+<section><h2>Skills</h2><ul>${SKILLS.map((k) => li(`${k.title}: ${k.desc}`)).join('')}</ul></section>
+<section><h2>Education</h2><ul>${EDUCATION.map((e) => li(`${e.title}, ${e.institution}`)).join('')}</ul></section>
 <section><h2>Services</h2><ul>${SERVICES.map((s) => li(`${s.title}: ${s.desc}`)).join('')}</ul></section>
-<section><h2>Projects</h2><ul>${PROJECTS.map((p) => `<li><a href="${escapeHtml(p.href)}"><img src="${escapeHtml(p.img)}" width="${p.imgWidth}" height="${p.imgHeight}" alt="${escapeHtml(`Screenshot of ${p.title}`)}" loading="lazy"></a> ${escapeHtml(`${p.title}: ${p.desc}`)}</li>`).join('')}</ul></section>
-<section><h2>Contact ${escapeHtml(SITE.name)}</h2><p><a href="mailto:${escapeHtml(SITE.email)}">Email ${escapeHtml(SITE.name)} to start a project</a> or <a href="${SITE.cvUrl}">download the CV</a>.</p>
-<ul>${CONTACT_DETAILS.filter((d) => d.href).map((d) => li(`${d.label}: ${d.value}`, d.href)).join('')}</ul><ul>${SOCIAL_LINKS.map((l) => li(l.label ?? l.href, l.href)).join('')}</ul></section></main>
+<section><h2>Projects</h2><ul>${PROJECTS.map((p) => `<li><a href="${escapeHtml(p.href)}">${escapeHtml(p.title)}</a><img src="${escapeHtml(p.img)}" width="${p.imgWidth}" height="${p.imgHeight}" alt="${escapeHtml(`Screenshot of ${p.title}`)}" loading="lazy"> ${escapeHtml(p.desc)}</li>`).join('')}</ul></section>
+<section><h2>Contact ${escapeHtml(SITE.name)} in ${escapeHtml(SITE.location)}</h2><p><a href="mailto:${escapeHtml(SITE.email)}">Email ${escapeHtml(SITE.name)} to start a project</a>.</p>
+<ul>${CONTACT_DETAILS.filter((d) => d.href && d.label !== 'Email').map((d) => li(`${d.label}: ${d.value}`, d.href)).join('')}${SOCIAL_LINKS.filter((l) => ['linkedin', 'github'].includes(l.id)).map((l) => li(l.label, l.href)).join('')}</ul></section>
+</main>
 </div>`
 }
 
