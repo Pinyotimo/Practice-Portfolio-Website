@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { EASE } from '../lib/motion';
 import { NAV_LINKS, SITE } from '../data/portfolio';
 import useScrollSpy from '../hooks/useScrollSpy';
@@ -16,7 +16,10 @@ export default function Header() {
   const activeId = useScrollSpy(SECTION_IDS);
   const prefersReducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll();
+  /* Page progress, fed by the scroll listener below. framer-motion's
+     useScroll measures the document while the page is still mounting, which
+     shows up as a forced reflow. */
+  const scrollYProgress = useMotionValue(0);
   const progress = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 30,
@@ -24,11 +27,15 @@ export default function Header() {
   });
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8);
-    onScroll();
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollYProgress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+    setIsScrolled(window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [scrollYProgress]);
 
   /* Lock the page behind the mobile drawer, and close it on Escape. */
   useEffect(() => {

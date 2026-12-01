@@ -81,24 +81,31 @@
 
 /* --- A slow scan line ---------------------------------------------------- */
 
+/* The band is a 260%-wide layer slid with transform (compositor only). The
+   old version animated background-position, which repaints the whole
+   section-sized layer on every frame, forever, in five sections. The
+   translate values reproduce the old 120% -> -30% sweep. */
 .section-decor__scan {
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260%;
     background: linear-gradient(
         100deg,
         transparent 30%,
         color-mix(in srgb, var(--accent-soft) 55%, transparent) 48%,
         transparent 62%
     );
-    background-size: 260% 100%;
-    background-position: 120% 0;
+    transform: translateX(-73.8%);
+    will-change: transform;
     animation: decor-scan 9s var(--ease-in-out) infinite;
 }
 
 @keyframes decor-scan {
-    0%   { background-position: 120% 0; }
-    55%  { background-position: -30% 0; }
-    100% { background-position: -30% 0; }
+    0%   { transform: translateX(-73.8%); }
+    55%  { transform: translateX(18.5%); }
+    100% { transform: translateX(18.5%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

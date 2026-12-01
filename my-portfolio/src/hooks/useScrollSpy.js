@@ -42,7 +42,9 @@ export default function useScrollSpy(ids, offset = 140) {
       if (frame === null) frame = window.requestAnimationFrame(measure);
     };
 
-    measure();
+    /* First reading waits for the next frame: measuring during mount forces
+       a layout of the half-built page. */
+    frame = window.requestAnimationFrame(measure);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 

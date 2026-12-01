@@ -158,8 +158,8 @@ export default function Hero() {
             <div className="hero__photo">
               <img
                 src={SITE.photo}
-                srcSet={`${SITE.photo.replace(/\.webp$/, '-512.webp')} 512w, ${SITE.photo} 1024w`}
-                sizes="(min-width: 860px) 420px, 70vw"
+                srcSet={`${SITE.photo.replace(/\.webp$/, '-320.webp')} 320w, ${SITE.photo.replace(/\.webp$/, '-512.webp')} 512w, ${SITE.photo} 1024w`}
+                sizes="(min-width: 900px) 420px, 132px"
                 width="1024"
                 height="1024"
                 alt={`Portrait of ${SITE.name}`}

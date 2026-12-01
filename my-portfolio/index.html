@@ -36,8 +36,8 @@
       rel="preload"
       as="image"
       href="{{site.photo}}"
-      imagesrcset="{{site.photo512}} 512w, {{site.photo}} 1024w"
-      imagesizes="(min-width: 860px) 420px, 70vw"
+      imagesrcset="{{site.photo320}} 320w, {{site.photo512}} 512w, {{site.photo}} 1024w"
+      imagesizes="(min-width: 900px) 420px, 132px"
       fetchpriority="high"
     />
 
@@ -47,24 +47,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Loaded without blocking first paint: media="print" is swapped to
-         "all" once the file arrives (fonts use display=swap already). -->
+         "all" once the file arrives (fonts use display=swap already).
+         Icons are self-hosted: see src/fontawesome-subset.css. -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
       media="print"
       onload="this.media='all'"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-      media="print"
-      onload="this.media='all'"
-    />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     </noscript>
 
     <!-- Stamps the theme before first paint so the page never flashes the

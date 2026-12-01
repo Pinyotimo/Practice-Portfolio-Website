@@ -53,6 +53,7 @@ const TOKENS = {
   'site.ogTitle': `${SITE.name} — ${SITE.role}`,
   'site.ogImage': absolute(SITE.ogImage),
   'site.photo': SITE.photo,
+  'site.photo320': SITE.photo.replace(/\.webp$/, '-320.webp'),
   'site.photo512': SITE.photo.replace(/\.webp$/, '-512.webp'),
   'theme.defaultMeta': THEMES[0].meta,
 }

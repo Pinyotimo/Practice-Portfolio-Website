@@ -116,6 +116,7 @@ for (const p of PROJECTS) {
 const metaLength = SITE.metaDescription.length;
 if (metaLength < 120 || metaLength > 160) fail('SITE.metaDescription', `is ${metaLength} characters; search snippets want 120–160`);
 checkAsset('SITE.photo', SITE.photo);
+checkAsset('SITE.photo (320px)', SITE.photo.replace(/\.webp$/, '-320.webp'));
 checkAsset('SITE.photo (512px)', SITE.photo.replace(/\.webp$/, '-512.webp'));
 checkAsset('SITE.ogImage', SITE.ogImage);
 for (const c of CERTIFICATIONS) checkAsset(`CERTIFICATIONS "${c.text}"`, c.link);
