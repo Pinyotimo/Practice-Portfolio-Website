@@ -30,6 +30,17 @@
 
     <script type="application/ld+json">{{site.jsonLd}}</script>
 
+    <!-- The hero portrait is the mobile LCP; start fetching it before the
+         JS bundle has run. Keep srcset/sizes in step with Hero.jsx. -->
+    <link
+      rel="preload"
+      as="image"
+      href="{{site.photo}}"
+      imagesrcset="{{site.photo512}} 512w, {{site.photo}} 1024w"
+      imagesizes="(min-width: 860px) 420px, 70vw"
+      fetchpriority="high"
+    />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 

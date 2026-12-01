@@ -4,12 +4,14 @@ import ThemeProvider from './theme/ThemeProvider';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-import Impact from './components/Impact';
-import Services from './components/Services';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Thanks from './components/Thanks';
+/* Below the fold: split out so the hero (the mobile LCP) isn't waiting on
+   the charts and project grid to download and parse. */
+const Impact = lazy(() => import('./components/Impact'));
+const Services = lazy(() => import('./components/Services'));
+const Projects = lazy(() => import('./components/Projects'));
+const Contact = lazy(() => import('./components/Contact'));
 /* Only CV visitors download the CV page and its print styles. */
 const Cv = lazy(() => import('./components/Cv'));
 
@@ -23,10 +25,12 @@ function Home() {
       <main id="main">
         <Hero />
         <About />
-        <Impact />
-        <Services />
-        <Projects />
-        <Contact />
+        <Suspense fallback={null}>
+          <Impact />
+          <Services />
+          <Projects />
+          <Contact />
+        </Suspense>
       </main>
       <Footer />
     </>
