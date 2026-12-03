@@ -28,14 +28,46 @@ export const SITE = {
     'Software engineer and Computer Science undergraduate in Nairobi. I build full-stack web applications, AI-assisted products, automation systems and data-rich prototypes across web, infrastructure and real-time workflows.',
 };
 
+/* One entry per page (routes live in App.jsx). `end` makes Home match only "/". */
 export const NAV_LINKS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'impact', label: 'Impact' },
-  { id: 'services', label: 'Services' },
-  { id: 'portfolio', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About' },
+  { to: '/services', label: 'Services' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/contact', label: 'Contact' },
 ];
+
+/* Per-page <title> and meta description, applied by usePageMeta. */
+export const PAGE_META = {
+  home: { title: SITE.title, description: SITE.metaDescription },
+  about: {
+    title: `About — ${SITE.name}, ${SITE.role} in Nairobi`,
+    description:
+      'Background, skills, experience, education and certifications of Stephen Oduor, a Computer Science student and full-stack software engineer in Nairobi.',
+  },
+  services: {
+    title: `Services — ${SITE.name}, ${SITE.role} in Nairobi`,
+    description:
+      'Full-stack web, automation, cloud and DevOps work Stephen Oduor can take on: what each service covers, the tools used and the skills behind it.',
+  },
+  experience: {
+    title: `Experience — ${SITE.name}, ${SITE.role}`,
+    description:
+      'Work experience and hackathon builds of Stephen Oduor: roles and engagements, plus results from Davis & Shirtliff, Microsoft, Meta and more.',
+  },
+  projects: {
+    title: `Projects — ${SITE.name}, ${SITE.role}`,
+    description:
+      'Web apps, AI tools and automation systems built by Stephen Oduor: SmartAuction B2B, KiliPlanner and hackathon builds, with live links and stacks.',
+  },
+  contact: {
+    title: `Contact — ${SITE.name}, ${SITE.role} in Nairobi`,
+    description:
+      'Get in touch with Stephen Oduor in Nairobi, Kenya for internships, freelance builds or questions. Send a message, email, call or WhatsApp.',
+  },
+  notFound: { title: `Page not found — ${SITE.name}`, description: SITE.metaDescription },
+};
 
 /* ------------------------------------------------------------------ */
 /* Technology registry — the one place a tool's name is spelled        */
@@ -666,10 +698,14 @@ export const PROJECT_STACK_ROWS = PROJECTS.map((project) => {
 /* `project` must match a PROJECTS title (case-insensitive) — the tab pulls
    the stack and live link from there. Placed entries carry a `result` and
    dates; they also appear in EXPERIENCE as awards, so they're written once. */
+/* `org` is the host shown on the hackathon cards: a react-icons mark
+   (`icon`, optional brand `color`), or `initials`. Add `logo: '/Images/logos/x.svg'`
+   to show an official logo image instead. */
 export const HACKATHONS = [
   {
     id: 1,
     event: 'Davis & Shirtliff hackathon',
+    org: { name: 'Davis & Shirtliff', initials: 'D&S' },
     project: 'SmartAuction B2B',
     result: 'Runner-up',
     icon: 'fa-solid fa-trophy',
@@ -681,6 +717,7 @@ export const HACKATHONS = [
   {
     id: 2,
     event: '5th Annual Kilimani Urban Hackathon',
+    org: { name: 'Kilimani Urban', icon: 'fa-solid fa-city' },
     project: 'KiliPlanner',
     result: 'Finalist',
     icon: 'fa-solid fa-medal',
@@ -692,30 +729,35 @@ export const HACKATHONS = [
   {
     id: 3,
     event: 'Microsoft × Premier League Hackathon',
+    org: { name: 'Microsoft × Premier League', icon: 'fa-brands fa-microsoft', color: '#00A4EF' },
     project: 'Why It Happened',
     desc: 'Built an explainable football match-insights engine that links every narrative to deterministic match evidence.',
   },
   {
     id: 4,
     event: 'Gen AI Hackathon',
+    org: { name: 'Gen AI', icon: 'fa-solid fa-brain' },
     project: 'Kubernetes Over-Provisioning FinOps Agent',
     desc: 'Built a recommendation-only Kubernetes rightsizing tool with deterministic safety checks, evidence trails and review-only YAML patches.',
   },
   {
     id: 5,
     event: 'Meta AI hackathon',
+    org: { name: 'Meta', icon: 'fa-brands fa-meta', color: '#0866FF' },
     project: 'MoveMate Host Edition',
     desc: 'Built a rental-turnover assistant using vision-assisted inventory scans, cleaner inspections and human-reviewed guest issue guidance.',
   },
   {
     id: 6,
     event: 'AT Women in Tech Nairobi Hackathon',
+    org: { name: 'AT Women in Tech', initials: 'AT' },
     project: 'AI-Powered Event Management System',
     desc: 'Built an offline-inclusive event concierge with Africa’s Talking messaging and voice services, SMS or USSD help, organizer operations and emergency escalation.',
   },
   {
     id: 7,
     event: 'CUK Innovation Week',
+    org: { name: 'CUK', icon: 'fa-solid fa-school' },
     project: 'MAVUNO Green Grid',
     desc: 'Built an agricultural coordination platform with farmer, partner and admin workflows for harvest risk, market opportunities, storage and transport.',
   },

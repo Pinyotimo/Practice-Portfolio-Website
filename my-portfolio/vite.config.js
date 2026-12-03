@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { ABOUT, CERTIFICATIONS, CONTACT_DETAILS, EDUCATION, EXPERIENCE, HACKATHONS, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
 import { THEMES } from './src/theme/themes.js'
+import { ABOUT, CERTIFICATIONS, CONTACT_DETAILS, EDUCATION, EXPERIENCE, HACKATHONS, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
 
 const escapeHtml = (text) =>
   String(text)
@@ -16,7 +16,7 @@ const inlineJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c')
 const absolute = (path) => new URL(path, SITE.url).href
 
 /* Pages a search engine should index — keep in step with App.jsx routes. */
-const PAGES = ['/', SITE.cvUrl]
+const PAGES = [...NAV_LINKS.map((link) => link.to), SITE.cvUrl]
 
 /* schema.org Person: lets search engines tie the name to the profiles. */
 const personJsonLd = {
@@ -55,7 +55,6 @@ const TOKENS = {
   'site.photo': SITE.photo,
   'site.photo320': SITE.photo.replace(/\.webp$/, '-320.webp'),
   'site.photo512': SITE.photo.replace(/\.webp$/, '-512.webp'),
-  'theme.defaultMeta': THEMES[0].meta,
 }
 
 /* Crawlers that don't run JavaScript only see index.html, so the core
@@ -66,7 +65,7 @@ const snapshotHtml = () => {
   return `<div class="prerender" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">
 <header><h1>${escapeHtml(`${SITE.name} — ${SITE.role} in ${SITE.location}`)}</h1>
 <p>${escapeHtml(HERO.lead)}</p>
-<nav><ul>${NAV_LINKS.map((l) => li(l.label, `/#${l.id}`)).join('')}${li('Curriculum vitae (CV)', SITE.cvUrl)}</ul></nav></header>
+<nav><ul>${NAV_LINKS.map((l) => li(l.label, l.to)).join('')}${li('Curriculum vitae (CV)', SITE.cvUrl)}</ul></nav></header>
 <main><section><h2>About</h2><p>${escapeHtml(SITE.description)}</p><p>${escapeHtml(ABOUT.body)}</p>
 <p>${escapeHtml(`${SITE.name} is a ${SITE.role.toLowerCase()} based in ${SITE.location}, building web apps, AI tools and automation for clients and teams in Nairobi and Kenya. ${HERO.kicker}.`)} Tools: ${escapeHtml(HERO.tools.join(', '))}.</p></section>
 <section><h2>Experience and hackathons</h2><ul>${EXPERIENCE.map((e) => li(`${e.role}, ${e.company} (${e.period}): ${e.desc}`)).join('')}${HACKATHONS.map((h) => li(`${h.event}, ${h.project} (${h.period}): ${h.result}. ${h.desc}`)).join('')}</ul></section>
@@ -84,7 +83,7 @@ const snapshotHtml = () => {
 const RAW_TOKENS = {
   'site.snapshot': snapshotHtml(),
   'site.jsonLd': inlineJson(personJsonLd),
-  'theme.modes': inlineJson(Object.fromEntries(THEMES.map((t) => [t.id, t.mode]))),
+  'theme.ids': inlineJson(THEMES.map((t) => t.id)),
 }
 
 /* Fills {{…}} tokens in index.html from src/data/portfolio.js and

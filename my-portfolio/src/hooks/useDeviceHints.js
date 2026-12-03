@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hooks: viewport, reduced motion, theme changes
+   Hooks: viewport, reduced motion
    ========================================================================== */
 
 import { useEffect, useRef, useState } from 'react';
@@ -53,26 +53,6 @@ export function useInViewport(options = {}) {
   }, [threshold, once]);
 
   return [ref, inView];
-}
-
-/**
- * Runs `callback` on every data-theme change, with the theme id.
- * Also fires once on mount.
- */
-export function useThemeChange(callback) {
-  /* The latest callback is read inside the observer, never during render. */
-  const saved = useRef(callback);
-  useEffect(() => {
-    saved.current = callback;
-  }, [callback]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const observer = new MutationObserver(() => saved.current(root.dataset.theme));
-    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    saved.current(root.dataset.theme);
-    return () => observer.disconnect();
-  }, []);
 }
 
 /**

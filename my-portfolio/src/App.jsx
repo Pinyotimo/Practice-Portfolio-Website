@@ -1,55 +1,41 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import ThemeProvider from './theme/ThemeProvider';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import About from './components/About';
-import Footer from './components/Footer';
-import Thanks from './components/Thanks';
-/* Below the fold: one lazy chunk, so the hero isn't waiting on the charts
-   and project grid. */
-const BelowFold = lazy(() => import('./components/BelowFold'));
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Layout from './components/layout/Layout';
+import Home from './pages/Home';
+import About from './pages/About';
+import Services from './pages/Services';
+import Projects from './pages/Projects';
+import Experience from './pages/Experience';
+import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
+
 /* Only CV visitors download the CV page and its print styles. */
 const Cv = lazy(() => import('./components/Cv'));
 
-function Home() {
-  return (
-    <>
-      <a className="skip-link" href="#home">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <About />
-        <Suspense fallback={null}>
-          <BelowFold />
-        </Suspense>
-      </main>
-      <Footer />
-    </>
-  );
-}
-
 export default function App() {
   return (
-    <ThemeProvider>
-      <Router>
-        <Routes>
+    <BrowserRouter>
+      <Routes>
+        {/* Shared Navbar + Footer */}
+        <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/thanks" element={<Thanks />} />
-          <Route
-            path="/cv"
-            element={
-              <Suspense fallback={null}>
-                <Cv />
-              </Suspense>
-            }
-          />
-          {/* Catch-all route: any unknown path lands back on the portfolio */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Router>
-    </ThemeProvider>
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+        {/* The CV is a printable document with its own bar. */}
+        <Route
+          path="/cv"
+          element={
+            <Suspense fallback={null}>
+              <Cv />
+            </Suspense>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }

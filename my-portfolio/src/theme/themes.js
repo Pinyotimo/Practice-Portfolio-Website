@@ -1,55 +1,14 @@
-/* The six palettes the visitor can pick from.
-   Each id maps to a `:root[data-theme="<id>"]` token block in themes.css.
-   `mode` drives `color-scheme` (native form controls, scrollbars), and
-   `meta` is the browser chrome colour. `swatch` is only for the picker.
-   index.html's pre-paint script gets the id → mode map from here at
-   build time (vite.config.js). */
-
+/* Theme registry. The colours themselves live in src/theme/themes.css (one
+   block per id); this list drives the picker, the pre-paint script in
+   index.html and the browser's theme-color. `swatch` is [accent, deep]. */
 export const THEMES = [
-  {
-    id: 'light',
-    label: 'Paper',
-    mode: 'light',
-    meta: '#f1f0ec',
-    swatch: ['#f1f0ec', '#2954a6', '#c1531e'],
-  },
-  {
-    id: 'dark',
-    label: 'Midnight',
-    mode: 'dark',
-    meta: '#0f1114',
-    swatch: ['#0f1114', '#6f9bff', '#e08a52'],
-  },
-  {
-    id: 'ocean',
-    label: 'Ocean',
-    mode: 'dark',
-    meta: '#071a22',
-    swatch: ['#071a22', '#2dd4bf', '#f4a259'],
-  },
-  {
-    id: 'forest',
-    label: 'Forest',
-    mode: 'light',
-    meta: '#eef2ea',
-    swatch: ['#eef2ea', '#2f6b3f', '#b8662b'],
-  },
-  {
-    id: 'ember',
-    label: 'Ember',
-    mode: 'dark',
-    meta: '#16100e',
-    swatch: ['#16100e', '#ff7a45', '#f2c14e'],
-  },
-  {
-    id: 'lavender',
-    label: 'Lavender',
-    mode: 'light',
-    meta: '#f3f1f8',
-    swatch: ['#f3f1f8', '#6a4fc9', '#d1497b'],
-  },
+  { id: 'forest', name: 'Forest', swatch: ['#0f766e', '#0f2f2c'], meta: '#0F2F2C' },
+  { id: 'crimson', name: 'Crimson', swatch: ['#8b1a1a', '#0d2137'], meta: '#0D2137' },
+  { id: 'ocean', name: 'Ocean', swatch: ['#1d4ed8', '#0c1c3a'], meta: '#0C1C3A' },
+  { id: 'violet', name: 'Violet', swatch: ['#6d28d9', '#1e1238'], meta: '#1E1238' },
+  { id: 'sunset', name: 'Sunset', swatch: ['#c2410c', '#2d1c14'], meta: '#2D1C14' },
+  { id: 'slate', name: 'Slate', swatch: ['#0e7490', '#1e293b'], meta: '#1E293B' },
 ];
 
-export const THEME_IDS = THEMES.map((t) => t.id);
-
-export const getTheme = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0];
+export const DEFAULT_THEME = THEMES[0].id;
+export const THEME_STORAGE_KEY = 'st-theme';

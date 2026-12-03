@@ -236,6 +236,23 @@ function useActiveSection() {
   return [active, setActive];
 }
 
+/* The CV's own fonts (Playfair Display, Source Serif 4, DM Sans). Loaded
+   here, not in index.html, so the portfolio's first paint never waits on them. */
+const CV_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap';
+
+/* True once the page has scrolled past `offset` px — the bar turns frosted. */
+function useScrolled(offset = 60) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > offset);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [offset]);
+  return scrolled;
+}
+
 /**
  * The CV, generated from src/data/portfolio.js. "Download PDF" opens the
  * print dialog; print styles turn the page into a clean A4 document.
@@ -243,7 +260,16 @@ function useActiveSection() {
 export default function Cv() {
   const reduced = usePrefersReducedMotion();
   const [active, setActive] = useActiveSection();
+  const scrolled = useScrolled();
   const navRef = useRef(null);
+
+  useEffect(() => {
+    if (document.querySelector(`link[href="${CV_FONTS_HREF}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = CV_FONTS_HREF;
+    document.head.appendChild(link);
+  }, []);
 
   useEffect(() => {
     const previous = document.title;
@@ -275,31 +301,32 @@ export default function Cv() {
 
   return (
     <div className="cv-page">
-      <div className="cv-bar">
-        <div className="cv-toolbar">
+      <header className={`cv-bar${scrolled ? ' cv-bar--scrolled' : ''}`}>
+        <div className="cv-bar__inner">
           <Link to="/" className="cv-toolbar__back">
             <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back
             <span className="cv-toolbar__more"> to portfolio</span>
           </Link>
+
+          <nav className="cv-nav" aria-label="CV sections" ref={navRef}>
+            {SECTIONS.map(({ id, nav }) => (
+              <a
+                key={id}
+                href={`#${sectionDomId(id)}`}
+                className="cv-nav__link"
+                aria-current={active === id ? 'true' : undefined}
+                onClick={(event) => jumpTo(event, id)}
+              >
+                {nav}
+              </a>
+            ))}
+          </nav>
+
           <button type="button" className="cv-toolbar__print" onClick={() => window.print()}>
             <i className="fa-solid fa-download" aria-hidden="true" /> Download PDF
           </button>
         </div>
-
-        <nav className="cv-nav" aria-label="CV sections" ref={navRef}>
-          {SECTIONS.map(({ id, nav }) => (
-            <a
-              key={id}
-              href={`#${sectionDomId(id)}`}
-              className="cv-nav__link"
-              aria-current={active === id ? 'true' : undefined}
-              onClick={(event) => jumpTo(event, id)}
-            >
-              {nav}
-            </a>
-          ))}
-        </nav>
-      </div>
+      </header>
 
       <article className="cv" aria-label={`${SITE.name} — CV`}>
         <header className="cv__header">

@@ -1,8 +1,20 @@
 /* The CV is a document, not a themed page: fixed ink on paper in every
-   theme, so what you see is what prints. */
+   theme, so what you see is what prints. Palette and fonts follow the
+   ELDEC-style palette (teal / deep green on mint). */
 
-/* The site-wide scroll padding is sized for the portfolio header; the CV has
-   its own sticky bar and sets its own offset (scroll-margin on sections). */
+.cv-page {
+  /* Follows the active theme (src/theme). */
+  --eldec-accent: rgb(var(--eldec-accent-rgb));
+  --eldec-accent-dark: rgb(var(--eldec-accent-dark-rgb));
+  --eldec-deep: rgb(var(--eldec-deep-rgb));
+  --eldec-light: rgb(var(--eldec-light-rgb));
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+/* The CV has its own fixed bar and sets its own offset (scroll-margin on
+   sections), not the portfolio header's scroll padding. */
 html:has(.cv-page) {
   scroll-padding-top: 0;
 }
@@ -10,62 +22,133 @@ html:has(.cv-page) {
 .cv-page {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 1.25rem 1rem 3rem;
-  background: #e9e8e4;
-  color: #1a1a1a;
+  padding: 5.5rem 1rem 3rem;
+  background: var(--eldec-light);
+  color: var(--eldec-deep);
 }
 
+/* Navigation: fixed white bar that turns frosted after 60px of scroll. */
 .cv-bar {
-  max-width: 210mm;
-  margin: 0 auto 1rem;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: #fff;
+  transition: background-color 0.3s, box-shadow 0.3s;
 }
 
-.cv-toolbar {
+.cv-bar--scrolled {
+  background: rgb(255 255 255 / 0.95);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.cv-bar__inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  min-height: 4rem;
 }
 
-/* Section menu: a small-screen aid, so the paper layout stays untouched on
-   desktop and in print. */
 .cv-nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 1.4rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.cv-nav::-webkit-scrollbar {
   display: none;
 }
 
-.cv-toolbar__back {
-  color: #333;
-  font-size: 0.9rem;
+.cv-nav__link {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.5rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
+  color: var(--eldec-deep);
+  transition: color 0.2s;
+}
+
+.cv-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1rem;
+  height: 2px;
+  background: var(--eldec-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.cv-nav__link:hover,
+.cv-nav__link[aria-current='true'] {
+  color: var(--eldec-accent);
+}
+
+.cv-nav__link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+.cv-toolbar__back {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--eldec-deep);
+  transition: color 0.2s;
 }
 
 .cv-toolbar__back:hover {
-  text-decoration: underline;
+  color: var(--eldec-accent);
 }
 
 .cv-toolbar__print {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
+  padding: 0.65rem 1.25rem;
   border: 0;
-  border-radius: 999px;
-  background: #1a1a1a;
+  border-radius: 0;
+  background: var(--eldec-accent);
   color: #fff;
-  font: inherit;
-  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .cv-toolbar__print:hover {
-  background: #333;
+  background: var(--eldec-accent-dark);
 }
 
 .cv-toolbar__print:focus-visible,
 .cv-toolbar__back:focus-visible,
+.cv-nav__link:focus-visible,
 .cv a:focus-visible {
-  outline: 2px solid #1a1a1a;
+  outline: 2px solid var(--eldec-accent);
   outline-offset: 2px;
 }
 
@@ -74,11 +157,12 @@ html:has(.cv-page) {
   margin: 0 auto;
   padding: 16mm 15mm;
   background: #fff;
-  box-shadow: 0 2px 24px rgb(0 0 0 / 0.12);
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  border-top: 4px solid var(--eldec-accent);
+  box-shadow: 0 2px 24px rgb(var(--eldec-deep-rgb) / 0.1);
+  font-family: var(--font-body);
   font-size: 10pt;
   line-height: 1.45;
-  color: #1a1a1a;
+  color: var(--eldec-deep);
 }
 
 .cv a {
@@ -88,6 +172,7 @@ html:has(.cv-page) {
 }
 
 .cv a:hover {
+  color: var(--eldec-accent);
   text-decoration: underline;
 }
 
@@ -97,22 +182,23 @@ html:has(.cv-page) {
 
 .cv__header {
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid #1a1a1a;
+  border-bottom: 2px solid var(--eldec-accent);
 }
 
 .cv__name {
   margin: 0;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 22pt;
+  font-family: var(--font-heading);
+  font-size: 24pt;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.01em;
-  text-transform: uppercase;
 }
 
 .cv__headline {
   margin-top: 0.2rem !important;
+  font-family: var(--font-sans);
   font-weight: 600;
-  color: #444;
+  color: var(--eldec-accent);
 }
 
 .cv__contact {
@@ -122,28 +208,32 @@ html:has(.cv-page) {
   margin: 0.45rem 0 0;
   padding: 0;
   list-style: none;
+  font-family: var(--font-sans);
   font-size: 9pt;
-  color: #333;
+  color: var(--eldec-muted);
 }
 
 .cv__contact li:not(:last-child)::after {
   content: '·';
   margin: 0 0.45rem;
-  color: #999;
+  color: var(--eldec-accent);
 }
 
 .cv__section {
   margin-top: 0.85rem;
+  /* Land below the fixed bar when a nav link is clicked. */
+  scroll-margin-top: 5.5rem;
 }
 
 .cv__heading {
   margin: 0 0 0.4rem;
   padding-bottom: 0.15rem;
-  border-bottom: 1px solid #ccc;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 10.5pt;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  border-bottom: 1px solid var(--eldec-line);
+  color: var(--eldec-accent);
+  font-family: var(--font-heading);
+  font-size: 12pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .cv__entry {
@@ -173,14 +263,15 @@ html:has(.cv-page) {
 
 .cv__entry-head h3 span {
   font-weight: 400;
-  color: #444;
+  color: var(--eldec-muted);
 }
 
 .cv__date,
 .cv__date-inline {
   flex-shrink: 0;
+  font-family: var(--font-sans);
   font-size: 9pt;
-  color: #555;
+  color: var(--eldec-muted);
   white-space: nowrap;
 }
 
@@ -210,14 +301,14 @@ html:has(.cv-page) {
 .cv__stack {
   margin-top: 0.1rem !important;
   font-size: 9pt;
-  color: #444;
+  color: var(--eldec-muted);
 }
 
 .cv__more {
   margin-top: 0.5rem !important;
   font-size: 9pt;
   font-style: italic;
-  color: #555;
+  color: var(--eldec-muted);
 }
 
 .cv__skills {
@@ -234,6 +325,7 @@ html:has(.cv-page) {
 }
 
 .cv__skills dt {
+  font-family: var(--font-sans);
   font-weight: 600;
 }
 
@@ -265,35 +357,20 @@ html:has(.cv-page) {
   display: grid;
 }
 
-@media (max-width: 640px) {
-  .cv-page {
-    padding: 0 0 2.5rem;
-  }
-
-  /* Back, download and the section menu stay under the thumb while the
-     document scrolls. */
-  .cv-bar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    max-width: none;
-    margin: 0;
-    background: rgb(233 232 228 / 0.94);
-    border-bottom: 1px solid #d3d1c9;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-
-  .cv-toolbar {
-    padding: 0.5rem 0.75rem;
+@media (max-width: 900px) {
+  /* Two rows: back + download on top, the section links scrolling below. */
+  .cv-bar__inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0 1rem;
+    min-height: 0;
   }
 
   .cv-toolbar__back {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    padding-right: 0.5rem;
+    min-height: 3rem;
+    margin-right: auto;
   }
 
   .cv-toolbar__more {
@@ -306,50 +383,32 @@ html:has(.cv-page) {
   }
 
   .cv-nav {
-    display: flex;
-    gap: 0.4rem;
-    padding: 0 0.75rem 0.55rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-
-  .cv-nav::-webkit-scrollbar {
-    display: none;
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    border-top: 1px solid var(--eldec-line);
   }
 
   .cv-nav__link {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding: 0 0.85rem;
-    border: 1px solid #cfccc2;
-    border-radius: 999px;
-    background: #f6f5f1;
-    color: #333;
-    font-size: 0.85rem;
-    font-weight: 500;
-    text-decoration: none;
-    white-space: nowrap;
+    padding: 0.75rem 0;
   }
 
-  .cv-nav__link[aria-current='true'] {
-    border-color: #1a1a1a;
-    background: #1a1a1a;
-    color: #fff;
+  .cv-nav__link::after {
+    bottom: 0.3rem;
   }
+}
 
-  .cv-nav__link:focus-visible {
-    outline: 2px solid #1a1a1a;
-    outline-offset: 2px;
+@media (max-width: 640px) {
+  .cv-page {
+    padding: 6.25rem 0 2.5rem;
   }
 
   /* The paper becomes a full-width reading column. */
   .cv {
-    margin-top: 0.75rem;
     padding: 1.5rem 1.15rem 2rem;
-    border-radius: 14px 14px 0 0;
     box-shadow: none;
     font-size: 11pt;
     line-height: 1.55;
@@ -378,7 +437,7 @@ html:has(.cv-page) {
     align-items: center;
     gap: 0.3rem;
     min-height: 2.5rem;
-    border-top: 1px solid #ecebe6;
+    border-top: 1px solid var(--eldec-line);
   }
 
   .cv__contact li:not(:last-child)::after {
@@ -399,15 +458,15 @@ html:has(.cv-page) {
 
   .cv__heading {
     padding: 0 0 0.35rem 0.65rem;
-    border-bottom: 1px solid #ddd;
-    border-left: 3px solid #1a1a1a;
-    font-size: 0.95rem;
+    border-bottom: 1px solid var(--eldec-line);
+    border-left: 3px solid var(--eldec-accent);
+    font-size: 1.05rem;
   }
 
   .cv__entry + .cv__entry {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid #efeee9;
+    border-top: 1px solid var(--eldec-line);
   }
 
   .cv__entry--tight + .cv__entry--tight {
@@ -432,7 +491,8 @@ html:has(.cv-page) {
     max-width: 100%;
     padding: 0.1rem 0.6rem;
     border-radius: 999px;
-    background: #f1f0eb;
+    background: rgb(var(--eldec-accent-rgb) / 0.06);
+    color: var(--eldec-accent);
     font-size: 0.8rem;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -467,7 +527,7 @@ html:has(.cv-page) {
     font-size: 0.78rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #555;
+    color: var(--eldec-muted);
   }
 
   .cv__columns {
@@ -486,9 +546,9 @@ html:has(.cv-page) {
   .cv__refs li {
     gap: 0.1rem;
     padding: 0.75rem 0.9rem;
-    border: 1px solid #e4e2db;
-    border-radius: 10px;
-    background: #faf9f6;
+    border: 1px solid var(--eldec-line);
+    border-radius: 0;
+    background: rgb(var(--eldec-paper-rgb));
   }
 }
 
@@ -516,6 +576,7 @@ html:has(.cv-page) {
   .cv {
     max-width: none;
     padding: 0;
+    border-top: 0;
     box-shadow: none;
   }
 
