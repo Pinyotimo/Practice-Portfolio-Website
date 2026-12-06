@@ -20,7 +20,7 @@
 - **Home** — introduction, a lazy-loaded 3D hero scene and a marquee of every tool I use
 - **About** — tabs for skills, core technologies, self-assessed proficiency, experience, education and hobbies
 - **Impact** — charts built from the same records: experience timeline, where each project's stack sits, certificates by area
-- **Services** and **Projects** — what I take on, and 14 projects with live links or case studies
+- **Services** and **Projects** — what I take on, and 20 projects with live links or case studies
 - **Contact** — details, social links and a FormSubmit contact form
 - **`/cv`** — a printable CV generated from the same data; *Download PDF* prints it to two A4 pages
 - Six colour themes, keyboard-accessible tabs, and reduced-motion support
