@@ -40,7 +40,10 @@ const STATS = [
   {
     value: roles.length,
     label: 'Roles & engagements',
-    note: `${roles.filter((e) => e.ongoing).length} ongoing`,
+    note: (() => {
+      const ongoing = roles.filter((e) => e.ongoing).length;
+      return ongoing ? `${ongoing} ongoing` : 'Work, freelance & awards';
+    })(),
   },
 ];
 

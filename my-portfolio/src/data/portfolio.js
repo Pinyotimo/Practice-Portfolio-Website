@@ -938,22 +938,6 @@ export const HACKATHONS = [
    timeline cards and the CV. */
 const POSITIONS = [
   {
-    id: 'skillyme',
-    kind: 'work',
-    icon: 'fa-solid fa-laptop-code',
-    period: 'March 2026 – Present',
-    start: '2026-03',
-    end: null,
-    ongoing: true,
-    role: 'Web Developer',
-    company: 'SkillyMe Africa',
-    highlights: [
-      'Developing responsive and scalable web applications.',
-      'Designing modern user interfaces and improving user experience.',
-      'Collaborating with teams to deliver digital solutions.',
-    ],
-  },
-  {
     id: 'gaotek',
     kind: 'work',
     icon: 'fa-solid fa-pen-nib',
