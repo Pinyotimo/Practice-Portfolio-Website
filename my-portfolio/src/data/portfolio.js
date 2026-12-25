@@ -706,6 +706,20 @@ export const PROJECTS = [
     type: 'Open source',
   },
   {
+    id: 22,
+    group: 'personal',
+    img: '/Images/projects/pesa-planner.webp',
+    imgWidth: 1280,
+    imgHeight: 720,
+    title: 'Pesa Planner',
+    desc: 'An offline-first Android expense tracker that reads M-Pesa and bank SMS into a local SQLite database, with budgets, savings goals, recurring-bill detection, reports and AES-encrypted backups. Optional AI categorisation and insights run through a small Node proxy; 490+ automated tests run in CI. In early development.',
+    stack: ['Flutter', 'Dart', 'SQLite', 'Node.js', 'Express', 'Groq', 'GitHub Actions'],
+    href: 'https://github.com/Pinyotimo/pesalens',
+    icon: 'fa-brands fa-github',
+    label: 'View Pesa Planner on GitHub',
+    type: 'Open source',
+  },
+  {
     id: 15,
     group: 'hackathon',
     img: '/Images/projects/rehabloop.webp',
@@ -1314,10 +1328,12 @@ export const CV = {
   summary: SITE.description,
   /* PROJECTS titles, in the order they appear on the CV. The other
      hackathon builds are still summarised under "Hackathons & awards".
-     Adding one here pushes the printed CV onto a third page. */
+     Each extra project lengthens the printed CV; check the page count
+     after adding one. */
   projects: [
     'SmartAuction B2B',
     'KiliPlanner',
+    'Pesa Planner',
   ],
   softSkills: [
     'Problem solving',
