@@ -29,7 +29,7 @@ function onRadioKeyDown(event, themes, theme, select) {
 }
 
 /* variant "menu": palette button with a dropdown (desktop navbar).
-   variant "inline": all themes as a row of tiles (mobile drawer). */
+   variant "inline": all themes as one row of tiles (mobile drawer). */
 export default function ThemePicker({ variant = 'menu' }) {
   const { theme, setTheme, themes } = useTheme();
   const [open, setOpen] = useState(false);
@@ -57,7 +57,7 @@ export default function ThemePicker({ variant = 'menu' }) {
       <div
         role="radiogroup"
         aria-label="Colour theme"
-        className="grid grid-cols-2 gap-2"
+        className="grid grid-cols-3 gap-2"
         onKeyDown={(event) => onRadioKeyDown(event, themes, theme, setTheme)}
       >
         {themes.map((t) => (
@@ -69,7 +69,7 @@ export default function ThemePicker({ variant = 'menu' }) {
             tabIndex={theme === t.id ? 0 : -1}
             aria-checked={theme === t.id}
             onClick={() => setTheme(t.id)}
-            className={`flex items-center gap-2 rounded-lg border px-3 py-2 font-sans text-xs ${
+            className={`flex flex-col items-center gap-1.5 rounded-lg border px-2 py-2.5 font-sans text-xs ${
               theme === t.id
                 ? 'border-brand-accent bg-brand-accent/10 text-brand-accent'
                 : 'border-brand-line text-brand-deep'

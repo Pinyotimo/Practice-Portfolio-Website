@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   ABOUT,
   CERTIFICATIONS,
@@ -7,6 +9,10 @@ import {
   LEVEL_LABELS,
   PAGE_META,
   PROFICIENCY,
+  ROLE_TIERS,
+  ROLES,
+  SERVICES,
+  SERVICES_INTRO,
   SITE,
   SKILL_GROUPS,
   SKILLS,
@@ -28,8 +34,18 @@ function Level({ value }) {
   );
 }
 
+const tierOf = (id) => ROLES.find((role) => role.id === id)?.tier;
+
 export default function About() {
   usePageMeta(PAGE_META.about, '/about');
+
+  /* /services now redirects to /about#services. The section only exists
+     once React has rendered, so scroll to it here rather than relying on
+     the browser's own jump to the fragment. */
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
   return (
     <main className="overflow-x-hidden bg-brand-light">
@@ -86,6 +102,53 @@ export default function About() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Services — the roles I take on (this was its own page until Dec 2026) */}
+      <section id="services" className="bg-brand-deep py-24 text-white">
+        <div className="container-page">
+          <SectionHeading
+            dark
+            icon="fa-solid fa-chalkboard-user"
+            eyebrow="Services"
+            title="Roles I can take on"
+            text={SERVICES_INTRO}
+          />
+          <div className="space-y-14">
+            {ROLE_TIERS.map((tier) => {
+              const items = SERVICES.filter((service) => tierOf(service.id) === tier.id);
+              if (!items.length) return null;
+              return (
+                <div key={tier.id}>
+                  <h3 className="mb-6 text-2xl font-bold text-white">{tier.label}</h3>
+                  <div className="grid gap-6 md:grid-cols-2">
+                    {items.map((service) => (
+                      <article key={service.id} className="rounded-2xl border border-white/10 bg-white/5 p-8">
+                        <IconBadge icon={service.icon} dark size="lg" />
+                        <p className="eyebrow eyebrow-dark mt-4">{service.role}</p>
+                        <h4 className="mt-1 text-2xl font-bold text-white">{service.title}</h4>
+                        <p className="mt-3 leading-relaxed text-white/80">{service.desc}</p>
+                        <ul className="mt-5 flex flex-wrap gap-2">
+                          {service.tools.map((tool) => (
+                            <li
+                              key={tool}
+                              className="rounded-full border border-white/20 px-3 py-1 font-sans text-xs text-white/90"
+                            >
+                              {tool}
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="mt-4 font-sans text-xs text-white/70">
+                          Backed by: {service.skills.join(' · ')}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

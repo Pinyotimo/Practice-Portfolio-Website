@@ -9,7 +9,6 @@ import {
   HERO,
   PAGE_META,
   PROJECTS,
-  SERVICES,
   SITE,
 } from '../data/portfolio';
 import usePageMeta from '../hooks/usePageMeta';
@@ -62,13 +61,6 @@ const TEASERS = [
     cta: 'Read my story',
   },
   {
-    to: '/services',
-    icon: 'fa-solid fa-chalkboard-user',
-    title: 'Services',
-    text: `${SERVICES.length} roles I can take on, from full-stack builds to automation and DevOps.`,
-    cta: 'See services',
-  },
-  {
     to: '/projects',
     icon: 'fa-solid fa-code-branch',
     title: 'Projects',
@@ -81,6 +73,13 @@ const TEASERS = [
     title: 'Experience',
     text: `${roles.length} roles and engagements, plus ${HACKATHONS.length} hackathon builds.`,
     cta: 'View experience',
+  },
+  {
+    to: SITE.cvUrl,
+    icon: 'fa-solid fa-file-lines',
+    title: 'CV',
+    text: 'A one-page, printable summary of my education, experience and skills.',
+    cta: 'Open my CV',
   },
 ];
 

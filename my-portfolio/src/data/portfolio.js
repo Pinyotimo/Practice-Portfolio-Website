@@ -34,7 +34,6 @@ export const SITE = {
 export const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
-  { to: '/services', label: 'Services' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
   { to: '/contact', label: 'Contact' },
@@ -46,12 +45,7 @@ export const PAGE_META = {
   about: {
     title: `About — ${SITE.name}, ${SITE.role} in Nairobi`,
     description:
-      'Background, skills, experience, education and certifications of Stephen Oduor, a Computer Science student and full-stack software engineer in Nairobi.',
-  },
-  services: {
-    title: `Services — ${SITE.name}, ${SITE.role} in Nairobi`,
-    description:
-      'Full-stack web, automation, cloud and DevOps work Stephen Oduor can take on: what each service covers, the tools used and the skills behind it.',
+      'Background, skills, the roles he takes on, education and certifications of Stephen Oduor, a Computer Science student and software engineer in Nairobi.',
   },
   experience: {
     title: `Experience — ${SITE.name}, ${SITE.role}`,
@@ -346,8 +340,8 @@ export const rolesIn = (tier) => ROLES.filter((role) => role.tier === tier);
 
 export const HERO = {
   kicker: 'Open to industrial attachment, May–Sep 2027',
-  heading: 'Hi, I’m',
-  highlight: 'Steve',
+  heading: 'Stephen Oduor,',
+  highlight: 'software engineer',
   lead:
     'I’m a Computer Science student at The Co-operative University of Kenya. I build web apps and AI tools, I’ve shipped software to production for clients, and I’ve pitched and presented my projects at hackathons.',
   /* Headline tools (About's code card shows the first three). TECH names. */
@@ -519,7 +513,7 @@ export const PROJECTS = [
     imgWidth: 1280,
     imgHeight: 761,
     title: 'Portfolio Website',
-    desc: 'This site — built from scratch with a hand-written design system, six colour themes and a printable CV generated from the same data file.',
+    desc: 'This site — built from scratch with a hand-written design system, three colour themes and a printable CV generated from the same data file.',
     stack: ['React', 'Vite', 'JavaScript', 'CSS', 'Framer Motion'],
     href: 'https://github.com/Pinyotimo/Practice-Portfolio-Website',
     icon: 'fa-brands fa-github',

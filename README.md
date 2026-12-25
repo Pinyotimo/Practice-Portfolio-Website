@@ -20,10 +20,10 @@
 - **Home** — introduction, a lazy-loaded 3D hero scene and a marquee of every tool I use
 - **About** — tabs for skills, core technologies, self-assessed proficiency, experience, education and hobbies
 - **Impact** — charts built from the same records: experience timeline, where each project's stack sits, certificates by area
-- **Services** and **Projects** — what I take on, and 18 projects with live links or code
+- **Projects** — 19 projects with live links or code; the roles I take on (services) are a section of **About**
 - **Contact** — details, social links and a FormSubmit contact form
 - **`/cv`** — a printable CV generated from the same data; *Download PDF* prints it to two A4 pages
-- Six colour themes, keyboard-accessible tabs, and reduced-motion support
+- Three colour themes (Forest, Ocean, Slate), keyboard-accessible tabs, and reduced-motion support
 
 ## One source of truth
 
@@ -32,7 +32,7 @@ All content lives in [`my-portfolio/src/data/portfolio.js`](my-portfolio/src/dat
 | Change | Edit |
 | --- | --- |
 | Name, role, email, site URL, photo | `SITE` |
-| Roles I can take on — hero "I build …" line, About focus and role list, Services cards, CV headline | `ROLES` |
+| Roles I can take on — hero "I build …" line, About focus and role list, About's services section, CV headline | `ROLES` |
 | A tool's name or chart category | `TECH_BY_DISCIPLINE` (the only place a tool is spelled) |
 | Core tech tab / CV skills | `TECH_GROUPS` |
 | Projects | `PROJECTS` — `stack` uses `TECH` names |
