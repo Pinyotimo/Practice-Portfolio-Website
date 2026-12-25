@@ -84,7 +84,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(about|services|projects|experience|contact|cv)/?",
+      "source": "/:page(about|services|projects|experience|contact|cv)",
       "destination": "/index.html"
     }
   ]
