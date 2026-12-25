@@ -87,7 +87,7 @@ export const PAGE_META = {
    project stack (Git is on every project). */
 const TECH_BY_DISCIPLINE = {
   frontend: [
-    'JavaScript', 'TypeScript', 'Dart', 'HTML', 'CSS', 'React', 'Next.js', 'Flutter', 'Vite', 'Zustand', 'TanStack Query',
+    'JavaScript', 'TypeScript', 'Dart', 'HTML', 'CSS', 'React', 'Next.js', 'Astro', 'Flutter', 'Vite', 'Zustand', 'TanStack Query',
     'Tailwind CSS', 'Base UI', 'React Router', 'shadcn/ui', 'Radix UI', 'Framer Motion',
     'Recharts', 'Leaflet',
   ],
@@ -154,6 +154,7 @@ const TECH_GROUPS = [
     items: [
       { tools: ['React'], icon: 'fa-brands fa-react', desc: 'Building responsive user interfaces.' },
       { tools: ['Next.js'], desc: 'Server-rendered React frontend with file-based routing.' },
+      { tools: ['Astro'], desc: 'Fast, content-first static sites, such as a school’s public website.' },
       { tools: ['Flutter'], desc: 'Cross-platform mobile apps, including an Android M-Pesa expense tracker.' },
       { tools: ['Vite'], icon: 'fa-solid fa-bolt', desc: 'Fast development and production tooling for React applications.' },
       { tools: ['Zustand', 'TanStack Query'], desc: 'State management and server-state caching.' },
@@ -490,7 +491,7 @@ export const PROJECTS = [
     title: 'St. Francis Wiga Girls School Website',
     desc: 'The public website for St. Francis Wiga Girls Senior School in Migori County, serving 380+ students and their parents: admissions, academics, KCSE results, a gallery and downloadable forms, on the school’s own .sc.ke domain.',
     role: 'I designed and launched it.',
-    stack: ['HTML', 'CSS', 'JavaScript'],
+    stack: ['Astro', 'HTML', 'CSS', 'JavaScript'],
     href: 'https://www.wigagirls.sc.ke/',
     icon: 'fa-solid fa-arrow-up-right-from-square',
     label: 'View the school website live',
