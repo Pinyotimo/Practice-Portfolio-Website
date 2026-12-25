@@ -3,7 +3,7 @@ import { PAGE_META } from '../data/portfolio';
 import usePageMeta from '../hooks/usePageMeta';
 
 export default function NotFound() {
-  usePageMeta(PAGE_META.notFound, '/');
+  usePageMeta(PAGE_META.notFound, '/', { noindex: true });
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-brand-deep px-6 text-center text-white">

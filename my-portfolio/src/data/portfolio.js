@@ -68,6 +68,11 @@ export const PAGE_META = {
     description:
       'Get in touch with Stephen Oduor in Nairobi, Kenya for internships, freelance builds or questions. Send a message, email, call or WhatsApp.',
   },
+  cv: {
+    title: `${SITE.name} — CV`,
+    description:
+      'CV of Stephen Oduor, Computer Science student at The Co-operative University of Kenya: experience, projects, education, skills and certifications.',
+  },
   notFound: { title: `Page not found — ${SITE.name}`, description: SITE.metaDescription },
 };
 

@@ -7,12 +7,14 @@ import {
   EDUCATION,
   EXPERIENCE,
   HACKATHONS,
+  PAGE_META,
   PROJECTS,
   SITE,
   SOCIAL_LINKS,
   TECH_CATEGORIES,
 } from '../data/portfolio';
 import { usePrefersReducedMotion } from '../hooks/useDeviceHints';
+import usePageMeta from '../hooks/usePageMeta';
 import './Cv.css';
 
 /* "https://www.linkedin.com/in/x/" → "linkedin.com/in/x" — readable on paper. */
@@ -274,14 +276,8 @@ export default function Cv() {
     document.head.appendChild(link);
   }, []);
 
-  useEffect(() => {
-    const previous = document.title;
-    /* Browsers use the title as the default PDF file name. */
-    document.title = `${SITE.name} — CV`;
-    return () => {
-      document.title = previous;
-    };
-  }, []);
+  /* Browsers use the title as the default PDF file name. */
+  usePageMeta(PAGE_META.cv, SITE.cvUrl);
 
   /* Keep the current chip in view as the menu follows the page. */
   useEffect(() => {

@@ -40,7 +40,7 @@ All content lives in [`my-portfolio/src/data/portfolio.js`](my-portfolio/src/dat
 | Education and certificates | `EDUCATION`, `CERTIFICATIONS` |
 | CV-only content | `CV` (headline, chosen projects, soft skills, references note) |
 
-Derived automatically, never hand-edited: the hero tool marquee, the stack chart, project counts on skills and tools, the experience timeline's awards, the `<head>` title, description, Open Graph and JSON-LD tags, the pre-paint theme map, `robots.txt` and `sitemap.xml`.
+Derived automatically, never hand-edited: the hero tool marquee, the stack chart, project counts on skills and tools, the experience timeline's awards, the `<head>` title, description, Open Graph and JSON-LD tags, the pre-paint theme map, `robots.txt`, `sitemap.xml`, `llms.txt`, and one HTML file per page (plus `404.html`) with that page's own title, description and canonical tags.
 
 `npm run check:data` validates the cross-references (tool names, project titles, certificate names, image and PDF paths) and runs before every build, so drift fails the build instead of shipping.
 
@@ -64,7 +64,7 @@ Save a WebP up to 1280px wide to `public/Images/projects/<name>.webp` and a 640p
 ```text
 my-portfolio/
 ├── index.html              # {{tokens}} filled from SITE and themes.js at build time
-├── vite.config.js          # meta-tag, JSON-LD, robots.txt and sitemap generation
+├── vite.config.js          # meta tags, JSON-LD, per-page HTML, robots.txt, sitemap and llms.txt
 ├── vercel.json             # SPA rewrite so /cv and /thanks load directly
 ├── scripts/check-data.mjs  # data validation
 ├── public/Images/          # photos, project screenshots, certificate PDFs

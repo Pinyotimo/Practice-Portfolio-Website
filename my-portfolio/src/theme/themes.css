@@ -5,12 +5,13 @@
 :root[data-theme='crimson'] {
   --brand-accent-rgb: 139 26 26;
   --brand-accent-dark-rgb: 110 21 21;
-  --brand-accent-light-rgb: 194 58 82;
+  /* Rose, not crimson: it sits on the navy sections (4.5:1+ needed). */
+  --brand-accent-light-rgb: 251 113 133;
   --brand-deep-rgb: 13 33 55;
   --brand-deep-deep-rgb: 10 25 41;
   --brand-light-rgb: 248 244 240;
   --brand-paper-rgb: 255 253 246;
-  --brand-icon-rgb: 194 58 82;
+  --brand-icon-rgb: 251 113 133;
   --brand-icon-strong-rgb: 139 26 26;
   --brand-line: #eadfcb;
   --brand-muted: #5e6472;

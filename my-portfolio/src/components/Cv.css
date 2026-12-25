@@ -1,6 +1,5 @@
-/* The CV is a document, not a themed page: fixed ink on paper in every
-   theme, so what you see is what prints. Palette and fonts follow the
-   ELDEC-style palette (teal / deep green on mint). */
+/* The CV is a document: ink on paper, so what you see is what prints. Its
+   accent colours follow the active theme (src/theme). */
 
 .cv-page {
   /* Follows the active theme (src/theme). */
