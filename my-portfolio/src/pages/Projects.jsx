@@ -38,8 +38,12 @@ export default function Projects() {
         text={`${PROJECTS.length} things I’ve built — web apps, AI tools, automation and infrastructure. Each one links to the live site or the code where it’s public.`}
       />
 
-      <section className="py-24">
+      <section className="py-24" aria-labelledby="project-list-heading">
         <div className="container-page">
+          {/* Keeps the heading outline h1 → h2 → h3 for screen readers. */}
+          <h2 id="project-list-heading" className="sr-only">
+            All projects
+          </h2>
           <div role="group" aria-label="Filter projects" className="mb-10 flex flex-wrap gap-2">
             {FILTERS.map((item) => (
               <button
