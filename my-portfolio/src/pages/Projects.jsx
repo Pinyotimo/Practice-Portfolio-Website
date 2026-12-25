@@ -29,12 +29,10 @@ export default function Projects() {
   usePageMeta(PAGE_META.projects, '/projects');
   const [filter, setFilter] = useState('all');
 
-  /* With no filter, the featured projects sit in their own row and are left
-     out of the groups below; with a filter, every match is in its group. */
+  /* Every project sits in its group below, featured ones included, so the
+     groups are the complete list; the featured row is only a highlight. */
   const groups = useMemo(() => {
-    const matches = PROJECTS.filter((p) =>
-      filter === 'all' ? !FEATURED_PROJECT_IDS.includes(p.id) : disciplinesOf(p).has(filter),
-    );
+    const matches = PROJECTS.filter((p) => filter === 'all' || disciplinesOf(p).has(filter));
     return PROJECT_GROUPS.map((group) => ({
       ...group,
       projects: matches.filter((p) => p.group === group.key),
@@ -72,7 +70,7 @@ export default function Projects() {
         <div className="container-page">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="text-2xl font-bold text-brand-deep">
-              {filter === 'all' ? 'More projects' : 'Matching projects'}
+              {filter === 'all' ? 'All projects' : 'Matching projects'}
             </h2>
           </div>
           <div role="group" aria-label="Filter projects" className="mb-12 flex flex-wrap gap-2">
