@@ -3,15 +3,17 @@ import { smallImage } from '../../data/portfolio';
 import Icon from './Icon';
 
 /* A project: thumbnail, title, expandable description, stack and live link.
-   `dark` styles it for the navy section. */
+   `dark` styles it for the navy section; `featured` shows the full
+   description and an accent border. */
 /* Tags shown before the "+N more" chip; the full stack still feeds the chart. */
 const MAX_TAGS = 6;
 
-export default function ProjectCard({ project, dark = false }) {
+export default function ProjectCard({ project, dark = false, featured = false, headingLevel = 3 }) {
+  const Heading = `h${headingLevel}`;
   const [expanded, setExpanded] = useState(false);
   const [allTags, setAllTags] = useState(false);
   const descId = useId();
-  const long = project.desc.length > 150;
+  const long = !featured && project.desc.length > 150;
   const tags = allTags ? project.stack : project.stack.slice(0, MAX_TAGS);
   const hidden = project.stack.length - tags.length;
   const chip = dark
@@ -21,7 +23,11 @@ export default function ProjectCard({ project, dark = false }) {
   return (
     <article
       className={`flex flex-col overflow-hidden rounded-2xl border ${
-        dark ? 'border-white/10 bg-white/5 text-white' : 'border-brand-line bg-brand-paper'
+        dark
+          ? 'border-white/10 bg-white/5 text-white'
+          : featured
+            ? 'border-brand-accent/40 bg-white shadow-lg shadow-brand-deep/5'
+            : 'border-brand-line bg-brand-paper'
       }`}
     >
       <img
@@ -38,9 +44,9 @@ export default function ProjectCard({ project, dark = false }) {
       />
       <div className="flex flex-1 flex-col p-6">
         <p className={dark ? 'eyebrow eyebrow-dark' : 'eyebrow'}>{project.type}</p>
-        <h3 className={`mt-2 text-2xl font-bold ${dark ? 'text-white' : 'text-brand-deep'}`}>
+        <Heading className={`mt-2 text-2xl font-bold ${dark ? 'text-white' : 'text-brand-deep'}`}>
           {project.title}
-        </h3>
+        </Heading>
         <p
           id={descId}
           className={`mt-3 leading-relaxed ${dark ? 'text-white/80' : 'text-brand-muted'} ${

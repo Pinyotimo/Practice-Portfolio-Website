@@ -15,13 +15,16 @@ function HeroButton({ label, to, href, variant = 'primary' }) {
   );
 }
 
-/* Dark deep-green hero shared by every page: grid texture, accent edge bar, scroll cue.
+/* Dark hero shared by every page: grid texture, accent edge bar, and on
+   the tall Home version a scroll cue.
    `children` renders to the right of the text (e.g. the portrait). */
 export default function PageHero({ eyebrow, title, text, buttons = [], tall = false, children }) {
   return (
     <section
-      className={`relative flex items-center overflow-hidden bg-gradient-to-br from-brand-deep-deep via-brand-deep to-brand-deep pb-24 pt-28 text-white ${
-        tall ? 'min-h-[88vh]' : 'min-h-[60vh]'
+      className={`relative flex items-center overflow-hidden bg-gradient-to-br from-brand-deep-deep via-brand-deep to-brand-deep text-white ${
+        /* Inner pages keep the hero short so their content starts on the
+           first screen; only Home gets the full-height version. */
+        tall ? 'min-h-[88vh] pb-24 pt-28' : 'pb-12 pt-24 sm:pb-16 sm:pt-28'
       }`}
     >
       <div
@@ -80,12 +83,14 @@ export default function PageHero({ eyebrow, title, text, buttons = [], tall = fa
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-bounce text-white/60 sm:block"
-      >
-        <Icon className="fa-solid fa-chevron-down" />
-      </div>
+      {tall && (
+        <div
+          aria-hidden="true"
+          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-bounce text-white/60 sm:block"
+        >
+          <Icon className="fa-solid fa-chevron-down" />
+        </div>
+      )}
     </section>
   );
 }

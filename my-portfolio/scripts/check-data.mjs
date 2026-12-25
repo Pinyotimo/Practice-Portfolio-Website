@@ -8,7 +8,7 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = await import(pathToFileURL(path.join(root, 'src/data/portfolio.js')).href);
 const {
-  CERTIFICATIONS, CV, DISCIPLINES, EDUCATION, EXPERIENCE, HACKATHONS, HERO, PROJECTS,
+  CERTIFICATIONS, CV, DISCIPLINES, EDUCATION, EXPERIENCE, HACKATHONS, HERO, PROJECTS, PROJECT_GROUPS, FEATURED_PROJECT_IDS,
   ROLES, ROLE_TIERS, SERVICES, SITE, SKILLS, TECH, TECH_CATEGORIES, smallImage,
 } = data;
 
@@ -95,6 +95,9 @@ for (const skill of SKILLS) {
 /* --- Uniqueness ------------------------------------------------------ */
 const dupes = (list) => list.filter((v, i) => list.indexOf(v) !== i);
 for (const id of dupes(PROJECTS.map((p) => p.id))) fail('PROJECTS', `duplicate id ${id}`);
+const groupKeys = new Set(PROJECT_GROUPS.map((g) => g.key));
+for (const p of PROJECTS) if (!groupKeys.has(p.group)) fail(`PROJECTS "${p.title}"`, `group "${p.group}" is not in PROJECT_GROUPS`);
+for (const id of FEATURED_PROJECT_IDS) if (!PROJECTS.some((p) => p.id === id)) fail('FEATURED_PROJECT_IDS', `no project with id ${id}`);
 for (const title of dupes(PROJECTS.map((p) => p.title))) fail('PROJECTS', `duplicate title "${title}"`);
 for (const id of dupes(EXPERIENCE.map((e) => e.id))) fail('EXPERIENCE', `duplicate id ${id}`);
 for (const id of dupes(ROLES.map((r) => r.id))) fail('ROLES', `duplicate id ${id}`);

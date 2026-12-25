@@ -4,6 +4,7 @@ import {
   ALL_CERTIFICATES,
   CERT_AREAS,
   EXPERIENCE,
+  FEATURED_PROJECT_IDS,
   HACKATHONS,
   HERO,
   PAGE_META,
@@ -15,7 +16,10 @@ import usePageMeta from '../hooks/usePageMeta';
 import PageHero from '../components/ui/PageHero';
 import SectionHeading from '../components/ui/SectionHeading';
 import CtaBand from '../components/ui/CtaBand';
+import ProjectCard from '../components/ui/ProjectCard';
 import Icon, { IconBadge } from '../components/ui/Icon';
+
+const FEATURED = FEATURED_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id));
 
 /* Every figure is counted from the data the other pages render. */
 const placed = HACKATHONS.filter((h) => h.result);
@@ -132,6 +136,28 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Featured work — real projects on the first page a visitor sees */}
+      <section className="pb-8 pt-20" aria-labelledby="home-featured-heading">
+        <div className="container-page">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Featured work</p>
+              <h2 id="home-featured-heading" className="mt-3 text-3xl font-bold text-brand-deep sm:text-4xl">
+                Three projects to start with
+              </h2>
+            </div>
+            <Link to="/projects" className="btn-outline-dark shrink-0">
+              See all {PROJECTS.length} projects
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {FEATURED.map((project) => (
+              <ProjectCard key={project.id} project={project} featured />
+            ))}
+          </div>
         </div>
       </section>
 

@@ -439,6 +439,7 @@ export const DISCIPLINES = {
 export const PROJECTS = [
   {
     id: 1,
+    group: 'hackathon',
     img: '/Images/projects/smartauction.webp',
     imgPosition: 'center', // a photo, not a page screenshot
     imgWidth: 1280,
@@ -454,6 +455,7 @@ export const PROJECTS = [
   },
   {
     id: 2,
+    group: 'hackathon',
     img: '/Images/projects/kiliplanner.webp',
     imgWidth: 1266,
     imgHeight: 581,
@@ -467,6 +469,7 @@ export const PROJECTS = [
   },
   {
     id: 3,
+    group: 'client',
     img: '/Images/projects/eldec.webp',
     imgWidth: 1267,
     imgHeight: 582,
@@ -479,7 +482,23 @@ export const PROJECTS = [
     type: 'Client work',
   },
   {
+    id: 21,
+    group: 'client',
+    img: '/Images/projects/wiga-girls.webp',
+    imgWidth: 1265,
+    imgHeight: 800,
+    title: 'St. Francis Wiga Girls School Website',
+    desc: 'The public website for St. Francis Wiga Girls Senior School in Migori County, serving 380+ students and their parents: admissions, academics, KCSE results, a gallery and downloadable forms, on the school’s own .sc.ke domain.',
+    role: 'I designed and launched it.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    href: 'https://www.wigagirls.sc.ke/',
+    icon: 'fa-solid fa-arrow-up-right-from-square',
+    label: 'View the school website live',
+    type: 'Client work',
+  },
+  {
     id: 4,
+    group: 'personal',
     img: '/Images/projects/pharmacy.webp',
     imgWidth: 1265,
     imgHeight: 585,
@@ -493,6 +512,7 @@ export const PROJECTS = [
   },
   {
     id: 5,
+    group: 'personal',
     img: '/Images/projects/portfolio-website.webp',
     imgPosition: 'center', // a photo, not a page screenshot
     imgWidth: 1280,
@@ -507,6 +527,7 @@ export const PROJECTS = [
   },
   {
     id: 6,
+    group: 'personal',
     img: '/Images/projects/employee-management.webp',
     imgPosition: 'center', // a photo, not a page screenshot
     imgWidth: 1280,
@@ -521,6 +542,7 @@ export const PROJECTS = [
   },
   {
     id: 7,
+    group: 'hackathon',
     img: '/Images/projects/why-it-happened.webp',
     imgWidth: 1033,
     imgHeight: 573,
@@ -544,6 +566,7 @@ export const PROJECTS = [
   },
   {
     id: 8,
+    group: 'personal',
     img: '/Images/projects/techwatch.webp',
     imgWidth: 971,
     imgHeight: 1600,
@@ -557,6 +580,7 @@ export const PROJECTS = [
   },
   {
     id: 9,
+    group: 'hackathon',
     img: '/Images/projects/finops-agent.webp',
     imgWidth: 995,
     imgHeight: 579,
@@ -571,6 +595,7 @@ export const PROJECTS = [
   },
   {
     id: 10,
+    group: 'hackathon',
     img: '/Images/projects/movemate.webp',
     imgWidth: 1017,
     imgHeight: 556,
@@ -585,6 +610,7 @@ export const PROJECTS = [
   },
   {
     id: 11,
+    group: 'hackathon',
     img: '/Images/projects/event-management.webp',
     imgWidth: 1271,
     imgHeight: 586,
@@ -613,6 +639,7 @@ export const PROJECTS = [
   },
   {
     id: 12,
+    group: 'hackathon',
     img: '/Images/projects/mavuno.webp',
     imgWidth: 1259,
     imgHeight: 599,
@@ -647,6 +674,7 @@ export const PROJECTS = [
   },
   {
     id: 13,
+    group: 'personal',
     img: '/Images/projects/real-estate.webp',
     imgWidth: 1011,
     imgHeight: 545,
@@ -660,6 +688,7 @@ export const PROJECTS = [
   },
   {
     id: 14,
+    group: 'personal',
     img: '/Images/projects/shopke.webp',
     imgWidth: 964,
     imgHeight: 590,
@@ -683,6 +712,7 @@ export const PROJECTS = [
   },
   {
     id: 15,
+    group: 'hackathon',
     img: '/Images/projects/rehabloop.webp',
     imgWidth: 1280,
     imgHeight: 720,
@@ -711,6 +741,7 @@ export const PROJECTS = [
   },
   {
     id: 17,
+    group: 'hackathon',
     img: '/Images/projects/mtaalab.webp',
     imgWidth: 1280,
     imgHeight: 720,
@@ -737,6 +768,7 @@ export const PROJECTS = [
   },
   {
     id: 18,
+    group: 'hackathon',
     img: '/Images/projects/plant-meat-formulator.webp',
     imgWidth: 1280,
     imgHeight: 720,
@@ -768,6 +800,7 @@ export const PROJECTS = [
   },
   {
     id: 20,
+    group: 'personal',
     img: '/Images/projects/minikv.webp',
     imgWidth: 1280,
     imgHeight: 720,
@@ -780,6 +813,17 @@ export const PROJECTS = [
     type: 'Open source',
   },
 ];
+
+/* How the Projects page groups the list, in this order. */
+export const PROJECT_GROUPS = [
+  { key: 'client', label: 'Client work', text: 'Sites and components built for real organisations, live today.' },
+  { key: 'hackathon', label: 'Hackathon builds', text: 'Built against the clock with a team, then pitched to judges.' },
+  { key: 'personal', label: 'Personal & team projects', text: 'Full-stack apps and tools built to learn, ship and share.' },
+];
+
+/* Shown first on Projects and on Home, in this order. */
+export const FEATURED_PROJECT_IDS = [1, 21, 14];
+
 
 /* Per-project technology counts, split by discipline — feeds the stacked bar. */
 export const PROJECT_STACK_ROWS = PROJECTS.map((project) => {
