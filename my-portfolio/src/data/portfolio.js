@@ -27,7 +27,7 @@ export const SITE = {
   metaDescription:
     'Stephen Oduor is a full-stack software engineer in Nairobi, Kenya, building React, Node.js and AI-assisted web apps. See projects and download his CV.',
   description:
-    'Software engineer and Computer Science undergraduate in Nairobi. I build full-stack web applications, AI-assisted products, automation systems and data-rich prototypes across web, infrastructure and real-time workflows.',
+    'Third-year BSc Computer Science student at The Co-operative University of Kenya, seeking a May–September 2027 industrial attachment in software engineering, network engineering or cloud/DevOps. I ship production websites for Kenyan organisations, build networked systems and integrate local payment and telecom APIs (M-Pesa Daraja, Africa’s Talking).',
 };
 
 /* One entry per page (routes live in App.jsx). `end` makes Home match only "/". */
@@ -82,14 +82,14 @@ export const PAGE_META = {
    project stack (Git is on every project). */
 const TECH_BY_DISCIPLINE = {
   frontend: [
-    'JavaScript', 'TypeScript', 'HTML', 'CSS', 'React', 'Next.js', 'Vite', 'Zustand', 'TanStack Query',
+    'JavaScript', 'TypeScript', 'Dart', 'HTML', 'CSS', 'React', 'Next.js', 'Flutter', 'Vite', 'Zustand', 'TanStack Query',
     'Tailwind CSS', 'Base UI', 'React Router', 'shadcn/ui', 'Radix UI', 'Framer Motion',
     'Recharts', 'Leaflet',
   ],
   backend: [
-    'Python', 'Java', 'C++', 'C', 'PHP', 'Node.js', 'Express', 'FastAPI', 'Uvicorn', 'Pydantic', 'Celery',
+    'Python', 'C++', 'PHP', 'Node.js', 'Express', 'FastAPI', 'Uvicorn', 'Pydantic', 'Celery',
     'Django', 'JWT', 'bcrypt', 'Helmet', 'Multer', 'Joi', 'Zod', 'Docker',
-    'Docker Compose', 'Kubernetes', 'Azure Container Apps', 'pytest', 'GitHub API', 'ReportLab',
+    'Docker Compose', 'Kubernetes', 'AWS', 'Azure Container Apps', 'pytest', 'GitHub API', 'ReportLab',
     'Africa’s Talking',
   ],
   data: [
@@ -137,9 +137,8 @@ const TECH_GROUPS = [
     items: [
       { tools: ['JavaScript', 'TypeScript'], icon: 'fa-brands fa-js', desc: 'Type-safe modular logic and dynamic interfaces.' },
       { tools: ['Python'], icon: 'fa-brands fa-python', desc: 'Automation, rapid prototyping and backend logic.' },
-      { tools: ['Java'], icon: 'fa-brands fa-java', desc: 'Robust cross-platform enterprise software.' },
-      { tools: ['C++'], desc: 'High-performance applications and object-oriented structures.' },
-      { tools: ['C'], desc: 'Low-level systems logic and custom memory management.' },
+      { tools: ['C++'], desc: 'C++17 for networked, multi-threaded systems work.' },
+      { tools: ['Dart'], desc: 'Mobile app logic for Flutter.' },
       { tools: ['PHP'], icon: 'fa-brands fa-php', desc: 'Server-rendered pages and session-based web apps.' },
       { tools: ['HTML', 'CSS'], icon: 'fa-brands fa-html5', desc: 'Semantic markup and responsive, hand-written layouts.' },
     ],
@@ -150,6 +149,7 @@ const TECH_GROUPS = [
     items: [
       { tools: ['React'], icon: 'fa-brands fa-react', desc: 'Building responsive user interfaces.' },
       { tools: ['Next.js'], desc: 'Server-rendered React frontend with file-based routing.' },
+      { tools: ['Flutter'], desc: 'Cross-platform mobile apps, including an Android M-Pesa expense tracker.' },
       { tools: ['Vite'], icon: 'fa-solid fa-bolt', desc: 'Fast development and production tooling for React applications.' },
       { tools: ['Zustand', 'TanStack Query'], desc: 'State management and server-state caching.' },
       { tools: ['Tailwind CSS', 'Base UI'], desc: 'Composable styling and interface primitives for React products.' },
@@ -192,6 +192,7 @@ const TECH_GROUPS = [
       { tools: ['Docker'], icon: 'fa-brands fa-docker', desc: 'Containerizing applications for consistent deployment.' },
       { tools: ['Docker Compose'], icon: 'fa-brands fa-docker', desc: 'Starting reproducible local backend, frontend and database stacks.' },
       { tools: ['Kubernetes'], icon: 'fa-solid fa-dharmachakra', desc: 'Orchestrating containerized workloads — workload requests, policies and reviewable manifests.' },
+      { tools: ['AWS'], icon: 'fa-solid fa-cloud', desc: 'Cloud foundations; AWS re/Start programme from January 2027.' },
       { tools: ['Azure Container Apps'], icon: 'fa-brands fa-microsoft', desc: 'Deploying containerized APIs and frontends.' },
       { tools: ['GitHub Actions'], icon: 'fa-solid fa-gears', desc: 'Scheduling repeatable collection, reporting and alert jobs.' },
       { tools: ['pytest'], icon: 'fa-solid fa-vial-circle-check', desc: 'Testing deterministic safety rules and recommendation behavior.' },
@@ -338,7 +339,7 @@ export const rolesIn = (tier) => ROLES.filter((role) => role.tier === tier);
 /* ------------------------------------------------------------------ */
 
 export const HERO = {
-  kicker: 'Open to internships & freelance work',
+  kicker: 'Open to industrial attachment, May–Sep 2027',
   heading: 'Hi, I’m',
   highlight: 'Steve',
   lead:
@@ -439,7 +440,7 @@ export const PROJECTS = [
     imgHeight: 853,
     title: 'SmartAuction B2B',
     desc: 'A B2B auction platform built at the Davis & Shirtliff hackathon, where the team placed runner-up. Bids update live over Socket.IO and server state is cached with TanStack Query.',
-    role: 'I built the frontend.',
+    role: 'I led development.',
     stack: ['React', 'TypeScript', 'TanStack Query', 'Zustand', 'Socket.IO'],
     href: 'https://auction.dayliff.com/',
     icon: 'fa-solid fa-arrow-up-right-from-square',
@@ -899,27 +900,25 @@ export const POSITIONS = [
     start: '2026-01',
     end: '2026-03',
     role: 'AI Technical Writing Intern',
-    company: 'GAO TEK',
+    company: 'GAO TEK (remote)',
     highlights: [
-      'Created technical documentation and AI-related content.',
-      'Conducted software and technology research.',
-      'Assisted in AI workflow documentation and reporting.',
+      'Authored technical documentation, user guides and workflow reports for internal software and AI systems.',
+      'Evaluated emerging AI tools to standardise engineering documentation processes.',
     ],
   },
   {
-    id: 'property-hub',
+    id: 'freelance',
     kind: 'freelance',
     icon: 'fa-solid fa-house-laptop',
-    period: 'Nov 2025 – Dec 2025',
-    start: '2025-11',
-    end: '2025-12',
+    period: '2026',
+    start: '2026-01',
+    end: '2026-12',
     role: 'Freelance Web Developer',
-    company: 'Property Hub Website',
-    link: 'https://github.com/Pinyotimo/property-hub',
+    company: 'ELDEC Limited & St. Francis Wiga Girls (Nairobi & Migori)',
+    link: 'https://www.wigagirls.sc.ke/',
     highlights: [
-      'Designed and developed a responsive property website.',
-      'Improved website accessibility and user experience.',
-      'Implemented clean UI/UX design principles.',
+      'Built and deployed React components for ELDEC Limited, an electrical and ELV engineering consultancy.',
+      'Designed and launched a responsive school website for St. Francis Wiga Girls, serving 380+ students and parents.',
     ],
   },
 ];
@@ -950,9 +949,17 @@ export const EDUCATION = [
   {
     kind: 'degree',
     icon: 'fa-solid fa-graduation-cap',
-    label: '2024 – 2028',
+    label: '2024 – 2028 (expected)',
     title: 'BSc Computer Science',
     institution: 'The Co-operative University of Kenya',
+    link: null,
+  },
+  {
+    kind: 'training',
+    icon: 'fa-solid fa-cloud',
+    label: 'Starting Jan 2027',
+    title: 'AWS re/Start Cloud Computing Program (Cohort 16)',
+    institution: 'Ajira Digital',
     link: null,
   },
   {
@@ -967,8 +974,8 @@ export const EDUCATION = [
   {
     kind: 'training',
     icon: 'fa-solid fa-code',
-    label: 'Nov 2025',
-    title: 'Web Development Bootcamp',
+    label: 'Nov 2026',
+    title: 'Website Development Bootcamp (Mastercard Foundation Scholarship)',
     institution: 'eMobilis Technology Training Institute',
     link: null,
   },
@@ -1003,7 +1010,7 @@ export const EDUCATION = [
 export const CERTIFICATIONS = [
   {
     label: 'Networking',
-    text: 'Networking Essentials — Cisco Networking Academy',
+    text: 'Networking Essentials — Cisco Network Technician Career Path',
     link: '/certificates/cisco-networking-essentials.pdf',
     area: 'Networking',
   },
@@ -1141,7 +1148,7 @@ export const SKILLS = [
     group: 'infra',
     tools: ['Connectivity', 'Troubleshooting', 'IP addressing', 'LAN design', 'Secure communication'],
     evidence: [],
-    cert: 'Networking Essentials — Cisco Networking Academy',
+    cert: 'Networking Essentials — Cisco Network Technician Career Path',
   },
   {
     title: 'Cybersecurity Basics',
@@ -1227,7 +1234,7 @@ export const HOBBIES = [
 /* ------------------------------------------------------------------ */
 
 export const SOCIAL_LINKS = [
-  { id: 'linkedin', href: 'https://www.linkedin.com/in/stephen-oduor-8817992b9', icon: 'fa-brands fa-linkedin', label: 'LinkedIn' },
+  { id: 'linkedin', href: 'https://www.linkedin.com/in/stephen-oduor-8444b4456', icon: 'fa-brands fa-linkedin', label: 'LinkedIn' },
   { id: 'github', href: 'https://github.com/Pinyotimo', icon: 'fa-brands fa-github', label: 'GitHub' },
   { id: 'twitter', href: 'https://twitter.com/Pinyotimoburu', icon: 'fa-brands fa-twitter', label: 'X / Twitter' },
 ];
@@ -1258,8 +1265,8 @@ export const CONTACT_DETAILS = [
    experience, hackathons, projects, skills, education, certificates — is
    read from the exports above. */
 export const CV = {
-  /* The umbrella title, then the lead roles. */
-  headline: [SITE.role, ...rolesIn('lead').map((role) => role.title)],
+  /* As on the official CV. */
+  headline: ['BSc Computer Science Student', 'Industrial Attachment Candidate (May – September 2027)'],
   summary: SITE.description,
   /* PROJECTS titles, in the order they appear on the CV. The other
      hackathon builds are still summarised under "Hackathons & awards".
@@ -1276,6 +1283,10 @@ export const CV = {
     'Adaptability',
     'Critical thinking',
   ],
-  /* Referees' contact details stay off the public page. */
-  references: 'Available on request.',
+  /* Names and roles only: referees' contact details stay off the public page. */
+  references: [
+    { name: 'Dr. Antony Mile', role: 'Lecturer, Department of Computing Science & IT, The Co-operative University of Kenya' },
+    { name: 'Charles Jeckton', role: 'Software Developer, Craft Silicon' },
+  ],
+  referencesNote: 'Contact details available on request.',
 };

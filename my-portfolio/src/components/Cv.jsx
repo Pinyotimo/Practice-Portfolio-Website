@@ -33,7 +33,8 @@ const skillLine = (category) =>
   [...new Set(category.items.flatMap((item) => (item.tools.length ? item.tools : [item.tag])))].join(
     ' · ',
   );
-const PHONES = CONTACT_DETAILS.filter((c) => c.label === 'Phone' || c.label === 'WhatsApp');
+/* The printed CV lists one phone number, as on the official CV. */
+const PHONES = CONTACT_DETAILS.filter((c) => c.label === 'Phone');
 const PROFILES = SOCIAL_LINKS.filter((s) => s.id === 'linkedin' || s.id === 'github');
 
 /* The CV's sections, once. The document body and the mobile section menu
@@ -186,7 +187,17 @@ const SECTIONS = [
     title: 'References',
     nav: 'References',
     render: () => (
-      <p>{CV.references}</p>
+      <>
+        <ul className="cv__refs">
+          {CV.references.map((ref) => (
+            <li key={ref.name}>
+              <strong>{ref.name}</strong>
+              <span>{ref.role}</span>
+            </li>
+          ))}
+        </ul>
+        <p>{CV.referencesNote}</p>
+      </>
     ),
   },
 ];
