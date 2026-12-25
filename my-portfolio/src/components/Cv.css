@@ -4,10 +4,10 @@
 
 .cv-page {
   /* Follows the active theme (src/theme). */
-  --eldec-accent: rgb(var(--eldec-accent-rgb));
-  --eldec-accent-dark: rgb(var(--eldec-accent-dark-rgb));
-  --eldec-deep: rgb(var(--eldec-deep-rgb));
-  --eldec-light: rgb(var(--eldec-light-rgb));
+  --brand-accent: rgb(var(--brand-accent-rgb));
+  --brand-accent-dark: rgb(var(--brand-accent-dark-rgb));
+  --brand-deep: rgb(var(--brand-deep-rgb));
+  --brand-light: rgb(var(--brand-light-rgb));
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Source Serif 4', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
@@ -23,8 +23,8 @@ html:has(.cv-page) {
   min-height: 100vh;
   min-height: 100dvh;
   padding: 5.5rem 1rem 3rem;
-  background: var(--eldec-light);
-  color: var(--eldec-deep);
+  background: var(--brand-light);
+  color: var(--brand-deep);
 }
 
 /* Navigation: fixed white bar that turns frosted after 60px of scroll. */
@@ -56,12 +56,22 @@ html:has(.cv-page) {
 .cv-nav {
   display: flex;
   flex: 1;
-  justify-content: center;
-  gap: 1.4rem;
+  /* Plain `center` clips both ends once the links overflow; auto margins on
+     the first and last link centre them only while they fit. */
+  justify-content: flex-start;
+  gap: 1.1rem;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+}
+
+.cv-nav__link:first-child {
+  margin-left: auto;
+}
+
+.cv-nav__link:last-child {
+  margin-right: auto;
 }
 
 .cv-nav::-webkit-scrollbar {
@@ -79,7 +89,7 @@ html:has(.cv-page) {
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  color: var(--eldec-deep);
+  color: var(--brand-deep);
   transition: color 0.2s;
 }
 
@@ -90,7 +100,7 @@ html:has(.cv-page) {
   right: 0;
   bottom: 0.1rem;
   height: 2px;
-  background: var(--eldec-accent);
+  background: var(--brand-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s;
@@ -98,7 +108,7 @@ html:has(.cv-page) {
 
 .cv-nav__link:hover,
 .cv-nav__link[aria-current='true'] {
-  color: var(--eldec-accent);
+  color: var(--brand-accent);
 }
 
 .cv-nav__link[aria-current='true']::after {
@@ -113,12 +123,12 @@ html:has(.cv-page) {
   letter-spacing: 0.025em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--eldec-deep);
+  color: var(--brand-deep);
   transition: color 0.2s;
 }
 
 .cv-toolbar__back:hover {
-  color: var(--eldec-accent);
+  color: var(--brand-accent);
 }
 
 .cv-toolbar__print {
@@ -129,7 +139,7 @@ html:has(.cv-page) {
   padding: 0.65rem 1.25rem;
   border: 0;
   border-radius: 0;
-  background: var(--eldec-accent);
+  background: var(--brand-accent);
   color: #fff;
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -141,14 +151,14 @@ html:has(.cv-page) {
 }
 
 .cv-toolbar__print:hover {
-  background: var(--eldec-accent-dark);
+  background: var(--brand-accent-dark);
 }
 
 .cv-toolbar__print:focus-visible,
 .cv-toolbar__back:focus-visible,
 .cv-nav__link:focus-visible,
 .cv a:focus-visible {
-  outline: 2px solid var(--eldec-accent);
+  outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
 }
 
@@ -157,12 +167,12 @@ html:has(.cv-page) {
   margin: 0 auto;
   padding: 16mm 15mm;
   background: #fff;
-  border-top: 4px solid var(--eldec-accent);
-  box-shadow: 0 2px 24px rgb(var(--eldec-deep-rgb) / 0.1);
+  border-top: 4px solid var(--brand-accent);
+  box-shadow: 0 2px 24px rgb(var(--brand-deep-rgb) / 0.1);
   font-family: var(--font-body);
   font-size: 10pt;
   line-height: 1.45;
-  color: var(--eldec-deep);
+  color: var(--brand-deep);
 }
 
 .cv a {
@@ -172,7 +182,7 @@ html:has(.cv-page) {
 }
 
 .cv a:hover {
-  color: var(--eldec-accent);
+  color: var(--brand-accent);
   text-decoration: underline;
 }
 
@@ -182,7 +192,7 @@ html:has(.cv-page) {
 
 .cv__header {
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--eldec-accent);
+  border-bottom: 2px solid var(--brand-accent);
 }
 
 .cv__name {
@@ -198,7 +208,7 @@ html:has(.cv-page) {
   margin-top: 0.2rem !important;
   font-family: var(--font-sans);
   font-weight: 600;
-  color: var(--eldec-accent);
+  color: var(--brand-accent);
 }
 
 .cv__contact {
@@ -210,13 +220,13 @@ html:has(.cv-page) {
   list-style: none;
   font-family: var(--font-sans);
   font-size: 9pt;
-  color: var(--eldec-muted);
+  color: var(--brand-muted);
 }
 
 .cv__contact li:not(:last-child)::after {
   content: '·';
   margin: 0 0.45rem;
-  color: var(--eldec-accent);
+  color: var(--brand-accent);
 }
 
 .cv__section {
@@ -228,8 +238,8 @@ html:has(.cv-page) {
 .cv__heading {
   margin: 0 0 0.4rem;
   padding-bottom: 0.15rem;
-  border-bottom: 1px solid var(--eldec-line);
-  color: var(--eldec-accent);
+  border-bottom: 1px solid var(--brand-line);
+  color: var(--brand-accent);
   font-family: var(--font-heading);
   font-size: 12pt;
   font-weight: 700;
@@ -263,7 +273,7 @@ html:has(.cv-page) {
 
 .cv__entry-head h3 span {
   font-weight: 400;
-  color: var(--eldec-muted);
+  color: var(--brand-muted);
 }
 
 .cv__date,
@@ -271,7 +281,7 @@ html:has(.cv-page) {
   flex-shrink: 0;
   font-family: var(--font-sans);
   font-size: 9pt;
-  color: var(--eldec-muted);
+  color: var(--brand-muted);
   white-space: nowrap;
 }
 
@@ -301,14 +311,14 @@ html:has(.cv-page) {
 .cv__stack {
   margin-top: 0.1rem !important;
   font-size: 9pt;
-  color: var(--eldec-muted);
+  color: var(--brand-muted);
 }
 
 .cv__more {
   margin-top: 0.5rem !important;
   font-size: 9pt;
   font-style: italic;
-  color: var(--eldec-muted);
+  color: var(--brand-muted);
 }
 
 .cv__skills {
@@ -389,7 +399,7 @@ html:has(.cv-page) {
     gap: 1.25rem;
     margin: 0 -1rem;
     padding: 0 1rem;
-    border-top: 1px solid var(--eldec-line);
+    border-top: 1px solid var(--brand-line);
   }
 
   .cv-nav__link {
@@ -437,7 +447,7 @@ html:has(.cv-page) {
     align-items: center;
     gap: 0.3rem;
     min-height: 2.5rem;
-    border-top: 1px solid var(--eldec-line);
+    border-top: 1px solid var(--brand-line);
   }
 
   .cv__contact li:not(:last-child)::after {
@@ -458,15 +468,15 @@ html:has(.cv-page) {
 
   .cv__heading {
     padding: 0 0 0.35rem 0.65rem;
-    border-bottom: 1px solid var(--eldec-line);
-    border-left: 3px solid var(--eldec-accent);
+    border-bottom: 1px solid var(--brand-line);
+    border-left: 3px solid var(--brand-accent);
     font-size: 1.05rem;
   }
 
   .cv__entry + .cv__entry {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--eldec-line);
+    border-top: 1px solid var(--brand-line);
   }
 
   .cv__entry--tight + .cv__entry--tight {
@@ -491,8 +501,8 @@ html:has(.cv-page) {
     max-width: 100%;
     padding: 0.1rem 0.6rem;
     border-radius: 999px;
-    background: rgb(var(--eldec-accent-rgb) / 0.06);
-    color: var(--eldec-accent);
+    background: rgb(var(--brand-accent-rgb) / 0.06);
+    color: var(--brand-accent);
     font-size: 0.8rem;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -527,7 +537,7 @@ html:has(.cv-page) {
     font-size: 0.78rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--eldec-muted);
+    color: var(--brand-muted);
   }
 
   .cv__columns {
@@ -546,9 +556,9 @@ html:has(.cv-page) {
   .cv__refs li {
     gap: 0.1rem;
     padding: 0.75rem 0.9rem;
-    border: 1px solid var(--eldec-line);
+    border: 1px solid var(--brand-line);
     border-radius: 0;
-    background: rgb(var(--eldec-paper-rgb));
+    background: rgb(var(--brand-paper-rgb));
   }
 }
 

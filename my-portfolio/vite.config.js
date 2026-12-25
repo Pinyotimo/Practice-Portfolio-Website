@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { THEMES } from './src/theme/themes.js'
-import { ABOUT, CERTIFICATIONS, CONTACT_DETAILS, EDUCATION, EXPERIENCE, HACKATHONS, HERO, NAV_LINKS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
+import { ABOUT, CERTIFICATIONS, CONTACT_DETAILS, EDUCATION, HACKATHONS, HERO, NAV_LINKS, POSITIONS, PROJECTS, SERVICES, SITE, SKILLS, SOCIAL_LINKS } from './src/data/portfolio.js'
 
 const escapeHtml = (text) =>
   String(text)
@@ -51,7 +51,7 @@ const TOKENS = {
   'site.name': SITE.name,
   'site.url': SITE.url,
   'site.ogTitle': `${SITE.name} — ${SITE.role}`,
-  'site.ogImage': absolute(SITE.ogImage),
+  'site.socialCard': absolute(SITE.socialCard),
   'site.photo': SITE.photo,
   'site.photo320': SITE.photo.replace(/\.webp$/, '-320.webp'),
   'site.photo512': SITE.photo.replace(/\.webp$/, '-512.webp'),
@@ -60,6 +60,11 @@ const TOKENS = {
 /* Crawlers that don't run JavaScript only see index.html, so the core
    content is written into #root here. React replaces it on load; it is
    visually hidden only because the live page renders the same content. */
+/* "Event, Project (period): Result. Description" — optional parts are left
+   out rather than printed as "undefined". */
+const hackathonLine = (h) =>
+  `${h.event}, ${h.project}${h.period ? ` (${h.period})` : ''}${h.result ? `: ${h.result}` : ''}. ${h.desc}`
+
 const snapshotHtml = () => {
   const li = (text, href) => `<li>${href ? `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>` : escapeHtml(text)}</li>`
   return `<div class="prerender" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">
@@ -68,12 +73,13 @@ const snapshotHtml = () => {
 <nav><ul>${NAV_LINKS.map((l) => li(l.label, l.to)).join('')}${li('Curriculum vitae (CV)', SITE.cvUrl)}</ul></nav></header>
 <main><section><h2>About</h2><p>${escapeHtml(SITE.description)}</p><p>${escapeHtml(ABOUT.body)}</p>
 <p>${escapeHtml(`${SITE.name} is a ${SITE.role.toLowerCase()} based in ${SITE.location}, building web apps, AI tools and automation for clients and teams in Nairobi and Kenya. ${HERO.kicker}.`)} Tools: ${escapeHtml(HERO.tools.join(', '))}.</p></section>
-<section><h2>Experience and hackathons</h2><ul>${EXPERIENCE.map((e) => li(`${e.role}, ${e.company} (${e.period}): ${e.desc}`)).join('')}${HACKATHONS.map((h) => li(`${h.event}, ${h.project} (${h.period}): ${h.result}. ${h.desc}`)).join('')}</ul></section>
+<section><h2>Experience</h2><ul>${POSITIONS.map((e) => li(`${e.role}, ${e.company} (${e.period}): ${e.highlights.join(' ')}`, e.link)).join('')}</ul></section>
+<section><h2>Hackathons</h2><ul>${HACKATHONS.map((h) => li(hackathonLine(h))).join('')}</ul></section>
 <section><h2>Skills</h2><ul>${SKILLS.map((k) => li(`${k.title}: ${k.desc}`)).join('')}</ul></section>
 <section><h2>Certifications</h2><ul>${CERTIFICATIONS.map((c) => li(`${c.text} (${c.area})`)).join('')}</ul></section>
 <section><h2>Education</h2><ul>${EDUCATION.map((e) => li(`${e.title}, ${e.institution}`)).join('')}</ul></section>
 <section><h2>Services</h2><ul>${SERVICES.map((s) => li(`${s.title}: ${s.desc}`)).join('')}</ul></section>
-<section><h2>Projects</h2><ul>${PROJECTS.map((p) => `<li><a href="${escapeHtml(p.href)}">${escapeHtml(p.title)}</a><img src="${escapeHtml(p.img)}" width="${p.imgWidth}" height="${p.imgHeight}" alt="${escapeHtml(`Screenshot of ${p.title}`)}" loading="lazy"> ${escapeHtml(p.desc)}</li>`).join('')}</ul></section>
+<section><h2>Projects</h2><ul>${PROJECTS.map((p) => `<li>${p.href ? `<a href="${escapeHtml(p.href)}">${escapeHtml(p.title)}</a>` : escapeHtml(p.title)}<img src="${escapeHtml(p.img)}" width="${p.imgWidth}" height="${p.imgHeight}" alt="${escapeHtml(`Screenshot of ${p.title}`)}" loading="lazy"> ${escapeHtml(p.desc)}</li>`).join('')}</ul></section>
 <section><h2>Contact ${escapeHtml(SITE.name)} in ${escapeHtml(SITE.location)}</h2><p><a href="mailto:${escapeHtml(SITE.email)}">Email ${escapeHtml(SITE.name)} to start a project</a>.</p>
 <ul>${CONTACT_DETAILS.filter((d) => d.href && d.label !== 'Email').map((d) => li(`${d.label}: ${d.value}`, d.href)).join('')}${SOCIAL_LINKS.filter((l) => ['linkedin', 'github'].includes(l.id)).map((l) => li(l.label, l.href)).join('')}</ul></section>
 </main>
@@ -108,7 +114,8 @@ function siteMeta() {
         fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap.xml')}\n`,
       })
-      const urls = PAGES.map((page) => `  <url><loc>${absolute(page)}</loc></url>`).join('\n')
+      const lastmod = new Date().toISOString().slice(0, 10)
+      const urls = PAGES.map((page) => `  <url><loc>${absolute(page)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

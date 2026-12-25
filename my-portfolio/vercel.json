@@ -1,3 +1,91 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/Images/Moringa%20AI%20course%20certificate.pdf",
+      "destination": "/certificates/moringa-ai-for-software-development.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Digital_Safety_and_Security_Awareness_certificate_steveotieno2012005-gmail-com_2726ea6b-fe42-4882-9c63-3cf4db38f68d.pdf",
+      "destination": "/certificates/cisco-digital-safety-and-security-awareness.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Aspire%20Institute%20Badge.pdf",
+      "destination": "/certificates/aspire-leaders-program.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Network_Technician_Career_Path_certificate_steveotieno2012005-gmail-com_533a845c-5571-4797-b1d4-96ac69b89c91%20%281%29.pdf",
+      "destination": "/certificates/cisco-networking-essentials.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Common%20Wealth%20Introduction%20to%20Cybersecurity%20Cert.pdf",
+      "destination": "/certificates/commonwealth-introduction-to-cybersecurity.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Data%20Analytics%20Certificate.pdf",
+      "destination": "/certificates/ict-authority-data-analytics.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Disinformation%20Misinformation%20Certification.pdf",
+      "destination": "/certificates/disinformation-and-misinformation.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/DDCN%20cert.pdf",
+      "destination": "/certificates/ddcn-certificate.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/Learn-A-Thon_2025_certificate_steveotieno2012005-gmail-com_.pdf",
+      "destination": "/certificates/learn-a-thon-2025.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Images/GEN%20AI%20Hackathon%20Certificate.pdf",
+      "destination": "/certificates/gen-ai-hackathon.pdf",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

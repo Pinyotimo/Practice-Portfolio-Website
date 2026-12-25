@@ -43,8 +43,8 @@ export default function ThemePicker({ variant = 'menu' }) {
             onClick={() => setTheme(t.id)}
             className={`flex items-center gap-2 rounded-lg border px-3 py-2 font-sans text-xs ${
               theme === t.id
-                ? 'border-eldec-accent bg-eldec-accent/10 text-eldec-accent'
-                : 'border-eldec-line text-eldec-deep'
+                ? 'border-brand-accent bg-brand-accent/10 text-brand-accent'
+                : 'border-brand-line text-brand-deep'
             }`}
           >
             <Swatch swatch={t.swatch} />
@@ -63,7 +63,7 @@ export default function ThemePicker({ variant = 'menu' }) {
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-10 w-10 items-center justify-center rounded-lg text-lg text-eldec-deep transition hover:bg-eldec-accent/10 hover:text-eldec-accent"
+        className="flex h-10 w-10 items-center justify-center rounded-lg text-lg text-brand-deep transition hover:bg-brand-accent/10 hover:text-brand-accent"
       >
         <Icon className="fa-solid fa-palette" />
       </button>
@@ -71,7 +71,7 @@ export default function ThemePicker({ variant = 'menu' }) {
         <div
           role="radiogroup"
           aria-label="Colour theme"
-          className="absolute right-0 top-full mt-3 w-48 rounded-xl border border-eldec-deep/5 bg-white py-2 shadow-xl"
+          className="absolute right-0 top-full mt-3 w-48 rounded-xl border border-brand-deep/5 bg-white py-2 shadow-xl"
         >
           {themes.map((t) => (
             <button
@@ -83,8 +83,8 @@ export default function ThemePicker({ variant = 'menu' }) {
                 setTheme(t.id);
                 setOpen(false);
               }}
-              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left font-sans text-sm transition hover:bg-eldec-accent/5 hover:text-eldec-accent ${
-                theme === t.id ? 'text-eldec-accent' : 'text-eldec-deep'
+              className={`flex w-full items-center gap-3 px-4 py-2.5 text-left font-sans text-sm transition hover:bg-brand-accent/5 hover:text-brand-accent ${
+                theme === t.id ? 'text-brand-accent' : 'text-brand-deep'
               }`}
             >
               <Swatch swatch={t.swatch} />

@@ -23,10 +23,12 @@
       content="{{site.description}}"
     />
     <meta property="og:url" content="{{site.url}}" />
-    <meta property="og:image" content="{{site.ogImage}}" />
-    <meta property="og:image:alt" content="Portrait of {{site.name}}" />
-    <!-- The portrait is square, so the compact card shows it uncropped. -->
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="{{site.socialCard}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of {{site.name}} with name and role" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{{site.socialCard}}" />
 
     <script type="application/ld+json">{{site.jsonLd}}</script>
 

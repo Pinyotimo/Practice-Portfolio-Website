@@ -17,7 +17,7 @@ export default function Services() {
   usePageMeta(PAGE_META.services, '/services');
 
   return (
-    <main className="overflow-x-hidden bg-eldec-light">
+    <main className="overflow-x-hidden bg-brand-light">
       <PageHero
         eyebrow="What I do"
         title="Services"
@@ -32,7 +32,7 @@ export default function Services() {
         return (
           <section
             key={tier.id}
-            className={`py-24 ${dark ? 'bg-eldec-deep text-white' : index === 0 ? 'bg-eldec-light' : 'bg-white'}`}
+            className={`py-24 ${dark ? 'bg-brand-deep text-white' : index === 0 ? 'bg-brand-light' : 'bg-white'}`}
           >
             <div className="container-page">
               <SectionHeading dark={dark} eyebrow={`${items.length} ${items.length === 1 ? 'role' : 'roles'}`} title={tier.label} />
@@ -45,11 +45,11 @@ export default function Services() {
                     }`}
                   >
                     <IconBadge icon={service.icon} dark={dark} size="lg" />
-                    <p className="eyebrow mt-4">{service.role}</p>
+                    <p className={`eyebrow mt-4 ${dark ? 'eyebrow-dark' : ''}`}>{service.role}</p>
                     <h3 className={`mt-1 text-2xl font-bold ${dark ? 'text-white' : ''}`}>
                       {service.title}
                     </h3>
-                    <p className={`mt-3 leading-relaxed ${dark ? 'text-white/80' : 'text-eldec-muted'}`}>
+                    <p className={`mt-3 leading-relaxed ${dark ? 'text-white/80' : 'text-brand-muted'}`}>
                       {service.desc}
                     </p>
                     <ul className="mt-5 flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export default function Services() {
                         </li>
                       ))}
                     </ul>
-                    <p className={`mt-4 font-sans text-xs ${dark ? 'text-white/60' : 'text-eldec-muted'}`}>
+                    <p className={`mt-4 font-sans text-xs ${dark ? 'text-white/60' : 'text-brand-muted'}`}>
                       Backed by: {service.skills.join(' · ')}
                     </p>
                   </article>

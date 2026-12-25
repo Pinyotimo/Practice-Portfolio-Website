@@ -6,12 +6,12 @@ const LINKS = [...NAV_LINKS, { to: SITE.cvUrl, label: 'CV' }];
 
 export default function Footer() {
   return (
-    <footer className="bg-eldec-deep text-white/70">
+    <footer className="bg-brand-deep text-white/70">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <Link to="/" className="inline-flex items-center gap-3">
             <span
-              className="flex h-12 w-12 items-center justify-center rounded-xl bg-eldec-accent font-heading text-xl font-bold text-white"
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-accent font-heading text-xl font-bold text-white"
               aria-hidden="true"
             >
               SO
@@ -31,7 +31,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={`${social.label} (opens in a new tab)`}
                   title={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 text-white transition hover:border-eldec-accent-light hover:text-eldec-accent-light"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 text-white transition hover:border-brand-accent-light hover:text-brand-accent-light"
                 >
                   <Icon className={social.icon} aria-hidden="true" />
                 </a>
@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer navigation">
-          <h2 className="font-sans text-xs uppercase tracking-[0.3em] text-eldec-amber">Pages</h2>
+          <h2 className="font-sans text-xs uppercase tracking-[0.3em] text-brand-amber">Pages</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {LINKS.map((link) => (
               <li key={link.to}>
@@ -54,7 +54,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-xs uppercase tracking-[0.3em] text-eldec-amber">Contact</h2>
+          <h2 className="font-sans text-xs uppercase tracking-[0.3em] text-brand-amber">Contact</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {CONTACT_DETAILS.map((item) => (
               <li key={item.label}>

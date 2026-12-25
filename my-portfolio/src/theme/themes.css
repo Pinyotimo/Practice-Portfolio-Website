@@ -3,71 +3,71 @@
    `icon-strong` follow the accent so icon tiles match the theme. */
 
 :root[data-theme='crimson'] {
-  --eldec-accent-rgb: 139 26 26;
-  --eldec-accent-dark-rgb: 110 21 21;
-  --eldec-accent-light-rgb: 194 58 82;
-  --eldec-deep-rgb: 13 33 55;
-  --eldec-deep-deep-rgb: 10 25 41;
-  --eldec-light-rgb: 248 244 240;
-  --eldec-paper-rgb: 255 253 246;
-  --eldec-icon-rgb: 194 58 82;
-  --eldec-icon-strong-rgb: 139 26 26;
-  --eldec-line: #eadfcb;
-  --eldec-muted: #5e6472;
+  --brand-accent-rgb: 139 26 26;
+  --brand-accent-dark-rgb: 110 21 21;
+  --brand-accent-light-rgb: 194 58 82;
+  --brand-deep-rgb: 13 33 55;
+  --brand-deep-deep-rgb: 10 25 41;
+  --brand-light-rgb: 248 244 240;
+  --brand-paper-rgb: 255 253 246;
+  --brand-icon-rgb: 194 58 82;
+  --brand-icon-strong-rgb: 139 26 26;
+  --brand-line: #eadfcb;
+  --brand-muted: #5e6472;
 }
 
 :root[data-theme='ocean'] {
-  --eldec-accent-rgb: 29 78 216;
-  --eldec-accent-dark-rgb: 30 64 175;
-  --eldec-accent-light-rgb: 96 165 250;
-  --eldec-deep-rgb: 12 28 58;
-  --eldec-deep-deep-rgb: 7 19 42;
-  --eldec-light-rgb: 240 245 252;
-  --eldec-paper-rgb: 250 252 255;
-  --eldec-icon-rgb: 96 165 250;
-  --eldec-icon-strong-rgb: 29 78 216;
-  --eldec-line: #d3dff0;
-  --eldec-muted: #4a5a73;
+  --brand-accent-rgb: 29 78 216;
+  --brand-accent-dark-rgb: 30 64 175;
+  --brand-accent-light-rgb: 96 165 250;
+  --brand-deep-rgb: 12 28 58;
+  --brand-deep-deep-rgb: 7 19 42;
+  --brand-light-rgb: 240 245 252;
+  --brand-paper-rgb: 250 252 255;
+  --brand-icon-rgb: 96 165 250;
+  --brand-icon-strong-rgb: 29 78 216;
+  --brand-line: #d3dff0;
+  --brand-muted: #4a5a73;
 }
 
 :root[data-theme='violet'] {
-  --eldec-accent-rgb: 109 40 217;
-  --eldec-accent-dark-rgb: 91 33 182;
-  --eldec-accent-light-rgb: 167 139 250;
-  --eldec-deep-rgb: 30 18 56;
-  --eldec-deep-deep-rgb: 20 11 40;
-  --eldec-light-rgb: 245 243 252;
-  --eldec-paper-rgb: 252 251 255;
-  --eldec-icon-rgb: 167 139 250;
-  --eldec-icon-strong-rgb: 109 40 217;
-  --eldec-line: #e1d9f2;
-  --eldec-muted: #5b5470;
+  --brand-accent-rgb: 109 40 217;
+  --brand-accent-dark-rgb: 91 33 182;
+  --brand-accent-light-rgb: 167 139 250;
+  --brand-deep-rgb: 30 18 56;
+  --brand-deep-deep-rgb: 20 11 40;
+  --brand-light-rgb: 245 243 252;
+  --brand-paper-rgb: 252 251 255;
+  --brand-icon-rgb: 167 139 250;
+  --brand-icon-strong-rgb: 109 40 217;
+  --brand-line: #e1d9f2;
+  --brand-muted: #5b5470;
 }
 
 :root[data-theme='sunset'] {
-  --eldec-accent-rgb: 194 65 12;
-  --eldec-accent-dark-rgb: 154 52 18;
-  --eldec-accent-light-rgb: 251 146 60;
-  --eldec-deep-rgb: 45 28 20;
-  --eldec-deep-deep-rgb: 33 20 14;
-  --eldec-light-rgb: 252 247 240;
-  --eldec-paper-rgb: 255 253 248;
-  --eldec-icon-rgb: 251 146 60;
-  --eldec-icon-strong-rgb: 194 65 12;
-  --eldec-line: #efdfcf;
-  --eldec-muted: #6b5a4e;
+  --brand-accent-rgb: 194 65 12;
+  --brand-accent-dark-rgb: 154 52 18;
+  --brand-accent-light-rgb: 251 146 60;
+  --brand-deep-rgb: 45 28 20;
+  --brand-deep-deep-rgb: 33 20 14;
+  --brand-light-rgb: 252 247 240;
+  --brand-paper-rgb: 255 253 248;
+  --brand-icon-rgb: 251 146 60;
+  --brand-icon-strong-rgb: 194 65 12;
+  --brand-line: #efdfcf;
+  --brand-muted: #6b5a4e;
 }
 
 :root[data-theme='slate'] {
-  --eldec-accent-rgb: 14 116 144;
-  --eldec-accent-dark-rgb: 21 94 117;
-  --eldec-accent-light-rgb: 34 211 238;
-  --eldec-deep-rgb: 30 41 59;
-  --eldec-deep-deep-rgb: 15 23 42;
-  --eldec-light-rgb: 244 246 249;
-  --eldec-paper-rgb: 250 251 253;
-  --eldec-icon-rgb: 34 211 238;
-  --eldec-icon-strong-rgb: 14 116 144;
-  --eldec-line: #dbe1ea;
-  --eldec-muted: #52607a;
+  --brand-accent-rgb: 14 116 144;
+  --brand-accent-dark-rgb: 21 94 117;
+  --brand-accent-light-rgb: 34 211 238;
+  --brand-deep-rgb: 30 41 59;
+  --brand-deep-deep-rgb: 15 23 42;
+  --brand-light-rgb: 244 246 249;
+  --brand-paper-rgb: 250 251 253;
+  --brand-icon-rgb: 34 211 238;
+  --brand-icon-strong-rgb: 14 116 144;
+  --brand-line: #dbe1ea;
+  --brand-muted: #52607a;
 }

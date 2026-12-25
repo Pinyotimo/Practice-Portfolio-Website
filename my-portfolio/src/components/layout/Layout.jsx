@@ -10,7 +10,7 @@ export default function Layout() {
       <ScrollToTop />
       <a
         href="#main"
-        className="sr-only z-[60] bg-eldec-accent px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-deep focus:px-5 focus:py-3 focus:font-sans focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
       >
         Skip to content
       </a>

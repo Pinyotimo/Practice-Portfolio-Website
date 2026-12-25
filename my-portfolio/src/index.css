@@ -1,18 +1,20 @@
 :root {
-  --eldec-accent-rgb: 15 118 110;
-  --eldec-accent-dark-rgb: 17 94 89;
-  --eldec-accent-light-rgb: 45 212 191;
-  --eldec-deep-rgb: 15 47 44;
-  --eldec-deep-deep-rgb: 8 36 34;
-  --eldec-amber-rgb: 245 158 11;
-  --eldec-light-rgb: 242 247 245;
-  --eldec-white-rgb: 255 255 255;
-  --eldec-paper-rgb: 250 255 253;
-  --eldec-green-rgb: 26 160 129;
-  --eldec-icon-rgb: 45 212 191;
-  --eldec-icon-strong-rgb: 15 118 110;
-  --eldec-line: #d5e5e0;
-  --eldec-muted: #4b635f;
+  --brand-accent-rgb: 15 118 110;
+  --brand-accent-dark-rgb: 17 94 89;
+  --brand-accent-light-rgb: 45 212 191;
+  --brand-deep-rgb: 15 47 44;
+  --brand-deep-deep-rgb: 8 36 34;
+  --brand-amber-rgb: 245 158 11;
+  /* Amber dark enough for small text on the light backgrounds (4.5:1+). */
+  --brand-amber-ink-rgb: 161 77 7;
+  --brand-light-rgb: 242 247 245;
+  --brand-white-rgb: 255 255 255;
+  --brand-paper-rgb: 250 255 253;
+  --brand-green-rgb: 26 160 129;
+  --brand-icon-rgb: 45 212 191;
+  --brand-icon-strong-rgb: 15 118 110;
+  --brand-line: #d5e5e0;
+  --brand-muted: #4b635f;
 
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Source Serif 4', Georgia, serif;
@@ -29,14 +31,14 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-body text-eldec-deep bg-eldec-light;
+    @apply font-body text-brand-deep bg-brand-light;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
     @apply font-heading;
   }
   :focus-visible {
-    outline: 2px solid rgb(var(--eldec-accent-rgb));
+    outline: 2px solid rgb(var(--brand-accent-rgb));
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -46,24 +48,28 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex rounded-lg items-center justify-center gap-2 bg-eldec-accent px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-eldec-accent-dark hover:shadow-lg hover:shadow-eldec-accent/30 active:scale-95;
+    @apply inline-flex rounded-lg items-center justify-center gap-2 bg-brand-accent px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-brand-accent-dark hover:shadow-lg hover:shadow-brand-accent/30 active:scale-95;
   }
   .btn-outline {
-    @apply inline-flex rounded-lg items-center justify-center gap-2 border-2 border-white/70 px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-eldec-deep active:scale-95;
+    @apply inline-flex rounded-lg items-center justify-center gap-2 border-2 border-white/70 px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-white hover:text-brand-deep active:scale-95;
   }
   .btn-outline-dark {
-    @apply inline-flex rounded-lg items-center justify-center gap-2 border-2 border-eldec-deep px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wide text-eldec-deep transition hover:bg-eldec-deep hover:text-white active:scale-95;
+    @apply inline-flex rounded-lg items-center justify-center gap-2 border-2 border-brand-deep px-6 py-3 font-sans text-sm font-semibold uppercase tracking-wide text-brand-deep transition hover:bg-brand-deep hover:text-white active:scale-95;
   }
   .eyebrow {
-    @apply font-sans text-xs uppercase tracking-[0.3em] text-eldec-amber;
+    @apply font-sans text-xs uppercase tracking-[0.3em] text-brand-amber-ink;
+  }
+  /* On the deep-green sections the bright amber reads well. */
+  .eyebrow-dark {
+    @apply text-brand-amber;
   }
   .container-page {
     @apply mx-auto max-w-7xl px-6;
   }
   .card {
-    @apply rounded-2xl border border-eldec-line bg-eldec-paper shadow-sm;
+    @apply rounded-2xl border border-brand-line bg-brand-paper shadow-sm;
   }
   .chip {
-    @apply rounded-full border border-eldec-line bg-white px-3 py-1 font-sans text-xs text-eldec-deep;
+    @apply rounded-full border border-brand-line bg-white px-3 py-1 font-sans text-xs text-brand-deep;
   }
 }

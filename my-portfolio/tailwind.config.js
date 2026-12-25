@@ -1,24 +1,25 @@
 /** @type {import('tailwindcss').Config} */
-const rgb = (name) => `rgb(var(--eldec-${name}-rgb) / <alpha-value>)`
+const rgb = (name) => `rgb(var(--brand-${name}-rgb) / <alpha-value>)`
 
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        'eldec-accent': rgb('accent'),
-        'eldec-accent-dark': rgb('accent-dark'),
-        'eldec-accent-light': rgb('accent-light'),
-        'eldec-deep': rgb('deep'),
-        'eldec-deep-deep': rgb('deep-deep'),
-        'eldec-amber': rgb('amber'),
-        'eldec-light': rgb('light'),
-        'eldec-paper': rgb('paper'),
-        'eldec-green': rgb('green'),
-        'eldec-icon': rgb('icon'),
-        'eldec-icon-strong': rgb('icon-strong'),
-        'eldec-line': 'var(--eldec-line)',
-        'eldec-muted': 'var(--eldec-muted)',
+        'brand-accent': rgb('accent'),
+        'brand-accent-dark': rgb('accent-dark'),
+        'brand-accent-light': rgb('accent-light'),
+        'brand-deep': rgb('deep'),
+        'brand-deep-deep': rgb('deep-deep'),
+        'brand-amber': rgb('amber'),
+        'brand-amber-ink': rgb('amber-ink'),
+        'brand-light': rgb('light'),
+        'brand-paper': rgb('paper'),
+        'brand-green': rgb('green'),
+        'brand-icon': rgb('icon'),
+        'brand-icon-strong': rgb('icon-strong'),
+        'brand-line': 'var(--brand-line)',
+        'brand-muted': 'var(--brand-muted)',
       },
       fontFamily: {
         heading: ['var(--font-heading)'],

@@ -4,6 +4,7 @@ import {
   CV,
   EDUCATION,
   HOBBIES,
+  LEVEL_LABELS,
   PAGE_META,
   PROFICIENCY,
   SITE,
@@ -18,12 +19,11 @@ import CtaBand from '../components/ui/CtaBand';
 import Icon, { IconBadge } from '../components/ui/Icon';
 
 
+/* Self-assessed, so shown as words rather than a score out of 5. */
 function Level({ value }) {
   return (
-    <span className="flex gap-1" role="img" aria-label={`${value} out of 5`}>
-      {[1, 2, 3, 4, 5].map((n) => (
-        <span key={n} className={`h-2 w-6 ${n <= value ? 'bg-eldec-accent' : 'bg-eldec-line'}`} />
-      ))}
+    <span className="shrink-0 font-sans text-xs font-semibold uppercase tracking-wide text-brand-accent">
+      {LEVEL_LABELS[value] ?? LEVEL_LABELS[3]}
     </span>
   );
 }
@@ -32,7 +32,7 @@ export default function About() {
   usePageMeta(PAGE_META.about, '/about');
 
   return (
-    <main className="overflow-x-hidden bg-eldec-light">
+    <main className="overflow-x-hidden bg-brand-light">
       <PageHero eyebrow={ABOUT.kicker} title={ABOUT.title} text={ABOUT.lead} />
 
       {/* Story */}
@@ -47,7 +47,7 @@ export default function About() {
               <li key={item.key} className="card flex gap-4 p-5">
                 <IconBadge icon={item.icon} />
                 <div>
-                  <p className="font-sans text-xs uppercase tracking-widest text-eldec-muted">
+                  <p className="font-sans text-xs uppercase tracking-widest text-brand-muted">
                     {item.label}
                   </p>
                   <p className="font-heading text-lg font-bold">{item.value}</p>
@@ -73,7 +73,7 @@ export default function About() {
                   <article key={skill.title} className="card p-6">
                     <IconBadge icon={skill.icon} />
                     <h4 className="mt-3 text-lg font-bold">{skill.title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-eldec-muted">{skill.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-brand-muted">{skill.desc}</p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {skill.tools.map((tool) => (
                         <li key={tool} className="chip">
@@ -90,10 +90,15 @@ export default function About() {
       </section>
 
       {/* Proficiency, toolbox and working style — the rest of "skills" */}
-      <section className="bg-gradient-to-b from-eldec-light to-white py-24">
+      <section className="bg-gradient-to-b from-brand-light to-white py-24">
         <div className="container-page space-y-20">
           <div>
-            <SectionHeading icon="fa-solid fa-star" eyebrow="Proficiency" title="Where I’m strongest" />
+            <SectionHeading
+              icon="fa-solid fa-star"
+              eyebrow="Proficiency"
+              title="Where I’m strongest"
+              text="My own assessment, not a test score."
+            />
             <div className="grid gap-6 md:grid-cols-2">
               {PROFICIENCY.map((group) => (
                 <div key={group.heading} className="card p-6">
@@ -142,7 +147,7 @@ export default function About() {
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {CV.softSkills.map((skill) => (
                 <li key={skill} className="card flex items-center gap-4 p-5">
-                  <Icon className="fa-solid fa-circle-check shrink-0 text-xl text-eldec-icon-strong" />
+                  <Icon className="fa-solid fa-circle-check shrink-0 text-xl text-brand-icon-strong" />
                   <span className="font-heading text-lg font-bold">{skill}</span>
                 </li>
               ))}
@@ -161,17 +166,17 @@ export default function About() {
                 <li key={`${item.title}-${item.institution}`} className="card flex gap-4 p-5">
                   <IconBadge icon={item.icon} />
                   <div>
-                    <p className="font-sans text-xs uppercase tracking-widest text-eldec-muted">
+                    <p className="font-sans text-xs uppercase tracking-widest text-brand-muted">
                       {item.label}
                     </p>
                     <h3 className="text-lg font-bold">{item.title}</h3>
-                    <p className="text-sm text-eldec-muted">{item.institution}</p>
+                    <p className="text-sm text-brand-muted">{item.institution}</p>
                     {item.link && (
                       <a
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-block font-sans text-sm font-semibold text-eldec-accent hover:underline"
+                        className="mt-1 inline-block font-sans text-sm font-semibold text-brand-accent hover:underline"
                       >
                         View certificate
                       </a>
@@ -186,14 +191,14 @@ export default function About() {
             <ul className="space-y-4">
               {CERTIFICATIONS.map((cert) => (
                 <li key={cert.text} className="card p-5">
-                  <p className="font-sans text-xs uppercase tracking-widest text-eldec-muted">
+                  <p className="font-sans text-xs uppercase tracking-widest text-brand-muted">
                     {cert.area}
                   </p>
                   <a
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-heading text-lg font-bold hover:text-eldec-accent"
+                    className="font-heading text-lg font-bold hover:text-brand-accent"
                   >
                     {cert.text}
                   </a>
@@ -213,7 +218,7 @@ export default function About() {
               <article key={hobby.title} className="card p-6">
                 <IconBadge icon={hobby.icon} />
                 <h3 className="mt-3 text-xl font-bold">{hobby.title}</h3>
-                <p className="mt-2 text-sm text-eldec-muted">{hobby.desc}</p>
+                <p className="mt-2 text-sm text-brand-muted">{hobby.desc}</p>
               </article>
             ))}
           </div>

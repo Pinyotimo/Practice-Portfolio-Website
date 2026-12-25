@@ -42,7 +42,7 @@ const STATS = [
     label: 'Roles & engagements',
     note: (() => {
       const ongoing = roles.filter((e) => e.ongoing).length;
-      return ongoing ? `${ongoing} ongoing` : 'Work, freelance & awards';
+      return ongoing ? `${ongoing} ongoing` : 'Internship & freelance';
     })(),
   },
 ];
@@ -84,13 +84,13 @@ export default function Home() {
   usePageMeta(PAGE_META.home, '/');
 
   return (
-    <main className="overflow-x-hidden bg-eldec-light">
+    <main className="overflow-x-hidden bg-brand-light">
       <PageHero
         tall
         eyebrow={HERO.kicker}
         title={
           <>
-            {HERO.heading} <span className="text-eldec-accent-light">{HERO.highlight}</span>
+            {HERO.heading} <span className="text-brand-accent-light">{HERO.highlight}</span>
           </>
         }
         text={HERO.lead}
@@ -111,7 +111,7 @@ export default function Home() {
             height="1024"
             alt={`Portrait of ${SITE.name}`}
             fetchPriority="high"
-            className="h-full w-full rounded-full border-4 border-eldec-accent object-cover shadow-xl shadow-black/30 lg:aspect-square lg:rounded-3xl"
+            className="h-full w-full rounded-full border-4 border-brand-accent object-cover shadow-xl shadow-black/30 lg:aspect-square lg:rounded-3xl"
           />
         </div>
       </PageHero>
@@ -119,14 +119,16 @@ export default function Home() {
       {/* At a glance — overlaps the hero */}
       <section aria-label="At a glance" className="relative z-10 -mt-14 pb-4">
         <div className="container-page">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-eldec-line bg-eldec-line shadow-xl shadow-eldec-deep/10 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brand-line bg-brand-line shadow-xl shadow-brand-deep/10 lg:grid-cols-4">
             {STATS.map((stat) => (
-              <div key={stat.label} className="bg-white px-6 py-8 text-center">
-                <dd className="font-heading text-4xl font-bold text-eldec-accent">{stat.value}</dd>
-                <dt className="mt-1 font-sans text-sm font-semibold uppercase tracking-wide text-eldec-deep">
+              /* <dt> must come first inside the group; flex order puts the
+                 number on top visually. */
+              <div key={stat.label} className="flex flex-col bg-white px-6 py-8 text-center">
+                <dt className="order-2 mt-1 font-sans text-sm font-semibold uppercase tracking-wide text-brand-deep">
                   {stat.label}
                 </dt>
-                <p className="mt-1 font-sans text-xs text-eldec-muted">{stat.note}</p>
+                <dd className="order-1 font-heading text-4xl font-bold text-brand-accent">{stat.value}</dd>
+                <dd className="order-3 mt-1 font-sans text-xs text-brand-muted">{stat.note}</dd>
               </div>
             ))}
           </dl>
@@ -147,13 +149,13 @@ export default function Home() {
               <Link
                 key={teaser.to}
                 to={teaser.to}
-                className="card group flex gap-5 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-eldec-deep/10"
+                className="card group flex gap-5 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-deep/10"
               >
                 <IconBadge icon={teaser.icon} size="lg" />
                 <div>
                   <h3 className="text-xl font-bold">{teaser.title}</h3>
-                  <p className="mt-1 text-eldec-muted">{teaser.text}</p>
-                  <span className="mt-3 inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wide text-eldec-accent">
+                  <p className="mt-1 text-brand-muted">{teaser.text}</p>
+                  <span className="mt-3 inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wide text-brand-accent">
                     {teaser.cta}
                     <Icon className="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1" />
                   </span>

@@ -80,7 +80,7 @@ const projectTitles = new Set(PROJECTS.map((p) => p.title.toLowerCase()));
 const certTexts = new Set(CERTIFICATIONS.map((c) => c.text));
 
 for (const hack of HACKATHONS) {
-  if (!projectTitles.has(hack.project.toLowerCase())) fail(`HACKATHONS "${hack.event}"`, `project "${hack.project}" is not a PROJECTS title`);
+  if (hack.listed !== false && !projectTitles.has(hack.project.toLowerCase())) fail(`HACKATHONS "${hack.event}"`, `project "${hack.project}" is not a PROJECTS title`);
   if (hack.result && !(hack.period && hack.start && hack.end && hack.icon)) {
     fail(`HACKATHONS "${hack.event}"`, 'placed entries need period, start, end and icon for the timeline');
   }
@@ -119,6 +119,10 @@ checkAsset('SITE.photo', SITE.photo);
 checkAsset('SITE.photo (320px)', SITE.photo.replace(/\.webp$/, '-320.webp'));
 checkAsset('SITE.photo (512px)', SITE.photo.replace(/\.webp$/, '-512.webp'));
 checkAsset('SITE.ogImage', SITE.ogImage);
+checkAsset('SITE.socialCard', SITE.socialCard);
+for (const p of data.POSITIONS) {
+  if (!p.highlights?.length) fail(`POSITIONS "${p.id}"`, 'needs at least one highlight');
+}
 for (const c of CERTIFICATIONS) checkAsset(`CERTIFICATIONS "${c.text}"`, c.link);
 for (const e of EDUCATION) checkAsset(`EDUCATION "${e.title}"`, e.link);
 

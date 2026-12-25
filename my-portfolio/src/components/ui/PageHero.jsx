@@ -20,7 +20,7 @@ function HeroButton({ label, to, href, variant = 'primary' }) {
 export default function PageHero({ eyebrow, title, text, buttons = [], tall = false, children }) {
   return (
     <section
-      className={`relative flex items-center overflow-hidden bg-gradient-to-br from-eldec-deep-deep via-eldec-deep to-eldec-deep pb-24 pt-28 text-white ${
+      className={`relative flex items-center overflow-hidden bg-gradient-to-br from-brand-deep-deep via-brand-deep to-brand-deep pb-24 pt-28 text-white ${
         tall ? 'min-h-[88vh]' : 'min-h-[60vh]'
       }`}
     >
@@ -33,10 +33,10 @@ export default function PageHero({ eyebrow, title, text, buttons = [], tall = fa
           backgroundSize: '56px 56px',
         }}
       />
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-eldec-accent" />
+      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-brand-accent" />
       <div
         aria-hidden="true"
-        className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-eldec-accent/20 blur-3xl"
+        className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-accent/20 blur-3xl"
       />
 
       {/* With a photo: on mobile it sits as a circle beside the eyebrow and
@@ -50,7 +50,7 @@ export default function PageHero({ eyebrow, title, text, buttons = [], tall = fa
         }`}
       >
         <div className={`max-w-3xl ${children ? 'col-start-2 row-start-1 lg:col-start-1 lg:self-end' : ''}`}>
-          <p className="eyebrow">{eyebrow}</p>
+          <p className="eyebrow eyebrow-dark">{eyebrow}</p>
           <h1
             className={`mt-3 font-bold leading-tight text-white sm:text-5xl lg:text-6xl ${
               children ? 'text-3xl' : 'text-4xl'

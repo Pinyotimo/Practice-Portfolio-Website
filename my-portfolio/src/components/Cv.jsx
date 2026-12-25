@@ -9,7 +9,6 @@ import {
   HACKATHONS,
   PROJECTS,
   SITE,
-  SKILLS,
   SOCIAL_LINKS,
   TECH_CATEGORIES,
 } from '../data/portfolio';
@@ -29,7 +28,7 @@ const CV_PROJECTS = CV.projects.map(findProject).filter(Boolean);
 const ON_CV = new Set(CV_PROJECTS.map((p) => p.title.toLowerCase()));
 
 /* One line per Core tech category: every tool name once, plus labels for
-   items that have no tools of their own (e.g. "APIs"). */
+   items that have no tools of their own. */
 const skillLine = (category) =>
   [...new Set(category.items.flatMap((item) => (item.tools.length ? item.tools : [item.tag])))].join(
     ' · ',
@@ -61,6 +60,11 @@ const SECTIONS = [
             <span className="cv__date">{role.period}</span>
           </div>
           {role.desc && <p>{role.desc}</p>}
+          {role.link && (
+            <p>
+              <a href={role.link}>{bareUrl(role.link)}</a>
+            </p>
+          )}
           {role.highlights?.length > 0 && (
             <ul className="cv__bullets">
               {role.highlights.map((point) => (
@@ -137,10 +141,6 @@ const SECTIONS = [
             <dd>{skillLine(category)}</dd>
           </div>
         ))}
-        <div>
-          <dt>Also</dt>
-          <dd>{SKILLS.map((skill) => skill.title).join(' · ')}</dd>
-        </div>
       </dl>
     ),
   },
@@ -186,15 +186,7 @@ const SECTIONS = [
     title: 'References',
     nav: 'References',
     render: () => (
-      <ul className="cv__refs">
-        {CV.references.map((ref) => (
-          <li key={ref.email}>
-            <strong>{ref.name}</strong>
-            <span>{ref.role}</span>
-            <a href={`mailto:${ref.email}`}>{ref.email}</a>
-          </li>
-        ))}
-      </ul>
+      <p>{CV.references}</p>
     ),
   },
 ];

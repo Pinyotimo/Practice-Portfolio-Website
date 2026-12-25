@@ -18,7 +18,7 @@ export default function Experience() {
   usePageMeta(PAGE_META.experience, '/experience');
 
   return (
-    <main className="overflow-x-hidden bg-eldec-light">
+    <main className="overflow-x-hidden bg-brand-light">
       <PageHero
         eyebrow="Experience"
         title="Roles & hackathons"
@@ -28,7 +28,7 @@ export default function Experience() {
         buttons={[{ label: 'Download CV', to: '/cv' }]}
       />
 
-      <section className="bg-eldec-deep py-24 text-white">
+      <section className="bg-brand-deep py-24 text-white">
         <div className="container-page">
           <SectionHeading
             dark

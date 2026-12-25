@@ -212,7 +212,7 @@ export default function Icon({ className = '', ...props }) {
 /* Icon in a soft rounded tile — the icon treatment used on cards and headings. */
 export function IconBadge({ icon, dark = false, size = 'md', className = '' }) {
   const box = size === 'lg' ? 'h-14 w-14 text-2xl' : 'h-11 w-11 text-xl';
-  const tone = dark ? 'bg-white/10 text-eldec-icon' : 'bg-eldec-icon-strong/10 text-eldec-icon-strong';
+  const tone = dark ? 'bg-white/10 text-brand-icon' : 'bg-brand-icon-strong/10 text-brand-icon-strong';
   return (
     <span className={`inline-flex shrink-0 items-center justify-center rounded-xl ${box} ${tone} ${className}`}>
       <Icon className={icon} />

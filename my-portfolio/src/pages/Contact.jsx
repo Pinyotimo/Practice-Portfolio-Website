@@ -7,7 +7,7 @@ import Icon, { IconBadge } from '../components/ui/Icon';
 
 const MESSAGE_LIMIT = 1200;
 const FIELD =
-  'w-full rounded-lg border border-eldec-line bg-white px-4 py-3 font-sans text-eldec-deep placeholder:text-eldec-muted/60 focus:border-eldec-accent focus:outline-none';
+  'w-full rounded-lg border border-brand-line bg-white px-4 py-3 font-sans text-brand-deep placeholder:text-brand-muted/60 focus:border-brand-accent focus:outline-none';
 
 export default function Contact() {
   usePageMeta(PAGE_META.contact, '/contact');
@@ -35,11 +35,11 @@ export default function Contact() {
   };
 
   return (
-    <main className="overflow-x-hidden bg-eldec-light">
+    <main className="overflow-x-hidden bg-brand-light">
       <PageHero
         eyebrow="Get in touch"
         title="Let’s talk"
-        text="Whether it’s an internship, a freelance build, or a question about something I’ve shipped — I read everything, and I reply fast."
+        text="Whether it’s an internship, a freelance build, or a question about something I’ve shipped — I read everything and reply within a day or two."
         buttons={[
           { label: 'Email me', href: `mailto:${SITE.email}` },
           { label: 'View CV', to: SITE.cvUrl, variant: 'outline' },
@@ -52,7 +52,7 @@ export default function Contact() {
             <SectionHeading
               eyebrow="Send a message"
               title="Tell me about your project"
-              text="I’ll get back to you within a day."
+              text="I’ll get back to you within a day or two."
             />
 
             <form onSubmit={onSubmit} className="space-y-6">
@@ -106,13 +106,13 @@ export default function Contact() {
                   onChange={(event) => setMessage(event.target.value)}
                   className={FIELD}
                 />
-                <p className="mt-1 text-right font-sans text-xs text-eldec-muted">
+                <p className="mt-1 text-right font-sans text-xs text-brand-muted">
                   {message.length} / {MESSAGE_LIMIT}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="font-sans text-xs text-eldec-muted">
+                <p className="font-sans text-xs text-brand-muted">
                   <Icon className="fa-solid fa-lock mr-2" aria-hidden="true" />
                   Your details are only used to reply to you.
                 </p>
@@ -133,12 +133,12 @@ export default function Contact() {
 
               <div aria-live="polite">
                 {status === 'success' && (
-                  <p className="rounded-lg border border-eldec-green bg-eldec-green/10 px-4 py-3 font-sans text-sm text-eldec-icon-strong">
+                  <p className="rounded-lg border border-brand-green bg-brand-green/10 px-4 py-3 font-sans text-sm text-brand-icon-strong">
                     Message sent — thanks for reaching out. I usually reply within a day or two.
                   </p>
                 )}
                 {status === 'error' && (
-                  <p className="rounded-lg border border-eldec-accent bg-eldec-accent/10 px-4 py-3 font-sans text-sm text-eldec-accent">
+                  <p className="rounded-lg border border-brand-accent bg-brand-accent/10 px-4 py-3 font-sans text-sm text-brand-accent">
                     Something went wrong sending your message. Please try again, or email me
                     directly at{' '}
                     <a className="underline" href={`mailto:${SITE.email}`}>
@@ -153,8 +153,8 @@ export default function Contact() {
 
           <aside className="space-y-6 lg:col-span-5">
             <div className="card p-8">
-              <p className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-widest text-eldec-icon-strong">
-                <span className="h-2 w-2 bg-eldec-green" aria-hidden="true" />
+              <p className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-widest text-brand-icon-strong">
+                <span className="h-2 w-2 bg-brand-green" aria-hidden="true" />
                 Available for new work
               </p>
               <h2 className="mt-3 text-2xl font-bold">Reach me directly</h2>
@@ -163,13 +163,13 @@ export default function Contact() {
                   <li key={item.label} className="flex items-start gap-4">
                     <IconBadge icon={item.icon} />
                     <div className="min-w-0">
-                      <p className="font-sans text-xs uppercase tracking-widest text-eldec-muted">
+                      <p className="font-sans text-xs uppercase tracking-widest text-brand-muted">
                         {item.label}
                       </p>
                       {item.href ? (
                         <a
                           href={item.href}
-                          className="break-words font-semibold hover:text-eldec-accent"
+                          className="break-words font-semibold hover:text-brand-accent"
                           {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                         >
                           {item.value}
@@ -194,7 +194,7 @@ export default function Contact() {
                       rel="noopener noreferrer"
                       aria-label={`${social.label} (opens in a new tab)`}
                       title={social.label}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-eldec-line bg-white text-eldec-deep transition hover:border-eldec-accent hover:text-eldec-accent"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-line bg-white text-brand-deep transition hover:border-brand-accent hover:text-brand-accent"
                     >
                       <Icon className={social.icon} aria-hidden="true" />
                     </a>
@@ -207,10 +207,10 @@ export default function Contact() {
       </section>
 
       {/* Navy band: where I'm based (no street address or map is published) */}
-      <section className="bg-eldec-deep py-24 text-white">
+      <section className="bg-brand-deep py-24 text-white">
         <div className="container-page grid items-center gap-8 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="eyebrow">Based in</p>
+            <p className="eyebrow eyebrow-dark">Based in</p>
             <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{SITE.location}</h2>
             <p className="mt-4 max-w-xl text-lg text-white/80">
               Working with clients and teams in Nairobi and across Kenya, and remotely anywhere

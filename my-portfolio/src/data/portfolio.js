@@ -19,6 +19,8 @@ export const SITE = {
      for link previews — not every platform renders WebP previews. */
   photo: '/Images/profile-photo.webp',
   ogImage: '/Images/profile-photo-og.jpg',
+  /* 1200×630 card for link previews (og:image / twitter:image). */
+  socialCard: '/Images/social-card.jpg',
   title: 'Stephen Oduor — Software Engineer in Nairobi, Kenya',
   /* Search snippet / link preview: keep to 120–160 characters (checked by
      check:data). `description` below is the long form used on the CV. */
@@ -82,17 +84,17 @@ const TECH_BY_DISCIPLINE = {
   frontend: [
     'JavaScript', 'TypeScript', 'HTML', 'CSS', 'React', 'Next.js', 'Vite', 'Zustand', 'TanStack Query',
     'Tailwind CSS', 'Base UI', 'React Router', 'shadcn/ui', 'Radix UI', 'Framer Motion',
-    'Recharts', 'Leaflet', 'QR tickets',
+    'Recharts', 'Leaflet',
   ],
   backend: [
     'Python', 'Java', 'C++', 'C', 'PHP', 'Node.js', 'Express', 'FastAPI', 'Uvicorn', 'Pydantic', 'Celery',
-    'Django', 'JWT', 'bcrypt', 'Helmet', 'Multer', 'Joi', 'Zod', 'PHP sessions', 'Docker',
+    'Django', 'JWT', 'bcrypt', 'Helmet', 'Multer', 'Joi', 'Zod', 'Docker',
     'Docker Compose', 'Kubernetes', 'Azure Container Apps', 'pytest', 'GitHub API', 'ReportLab',
     'Africa’s Talking',
   ],
   data: [
     'PostgreSQL', 'Supabase', 'MongoDB', 'SQLite', 'Oracle', 'Redis', 'Socket.IO', 'NumPy',
-    'Pandas', 'JSON file storage', 'OpenStreetMap', 'RSS', 'Reddit', 'yfinance', 'Matplotlib',
+    'Pandas', 'OpenStreetMap', 'yfinance', 'Matplotlib',
     'M-Pesa Daraja',
   ],
   ai: [
@@ -105,8 +107,7 @@ const TECH_BY_DISCIPLINE = {
 /* Data sources, techniques and service names rather than tools — real, but
    left out of the hero's tool marquee. */
 const NOT_IN_MARQUEE = new Set([
-  'QR tickets', 'PHP sessions', 'JSON file storage', 'Uvicorn', 'GitHub API', 'OpenStreetMap',
-  'RSS', 'Reddit', 'NVIDIA-hosted LLM API',
+  'Uvicorn', 'GitHub API', 'OpenStreetMap', 'NVIDIA-hosted LLM API',
 ]);
 
 /* name → { name, discipline, marquee } */
@@ -166,10 +167,8 @@ const TECH_GROUPS = [
       { tools: ['Celery'], desc: 'Background jobs and task workers, brokered through Redis.' },
       { tools: ['Pydantic'], desc: 'Validating structured analysis inputs, policies and decisions.' },
       { tools: ['Django'], desc: 'Building secure, rapid full-stack architectures.' },
-      { label: 'APIs', tools: [], icon: 'fa-solid fa-plug', desc: 'Designing and consuming RESTful interfaces.' },
       { tools: ['JWT', 'bcrypt', 'Helmet'], icon: 'fa-solid fa-lock', desc: 'Authentication and baseline API security middleware.' },
       { tools: ['Multer', 'Joi', 'Zod'], desc: 'File uploads and structured request validation.' },
-      { tools: ['PHP sessions', 'JSON file storage'], icon: 'fa-brands fa-php', desc: 'Session-based authentication and file-backed employee records.' },
     ],
   },
   {
@@ -208,7 +207,7 @@ const TECH_GROUPS = [
       { tools: ['Groq'], desc: 'Generating concise briefings from sourced findings.' },
       { tools: ['OpenAI SDK'], desc: 'Model client for the MAVUNO AI service.' },
       { label: 'AI Data Annotation', tools: ['Roboflow', 'Labelbox', 'Label Prism'], icon: 'fa-solid fa-tags', desc: 'Labelling images and text to build training datasets.' },
-      { tools: ['GitHub API', 'RSS', 'Reddit'], icon: 'fa-solid fa-rss', desc: 'Collecting GitHub activity, technology news and community signals.' },
+      { tools: ['GitHub API'], icon: 'fa-brands fa-github', desc: 'Collecting GitHub activity for scheduled briefings.' },
       { tools: ['yfinance'], icon: 'fa-solid fa-chart-line', desc: 'Reading watchlist and market data for configured thresholds.' },
       { tools: ['Matplotlib', 'ReportLab'], icon: 'fa-solid fa-file-pdf', desc: 'Rendering visual reports and PDFs from collected data.' },
     ],
@@ -219,7 +218,6 @@ const TECH_GROUPS = [
     items: [
       { tools: ['Africa’s Talking'], icon: 'fa-solid fa-comment-sms', desc: 'SMS, USSD and voice workflows for event communication and escalation.' },
       { tools: ['M-Pesa Daraja'], icon: 'fa-solid fa-mobile-screen-button', desc: 'Mobile-money integrations, including attendee payments.' },
-      { tools: ['QR tickets'], icon: 'fa-solid fa-qrcode', desc: 'Supporting attendee check-in with scannable tickets.' },
     ],
   },
 ];
@@ -321,14 +319,14 @@ export const ROLES = [
     area: 'IT & networking',
     service: 'IT Support & Network Design',
     icon: 'fa-solid fa-network-wired',
-    desc: 'Support, troubleshooting and network design grounded in HCIA and Network Technician training — from IP addressing and subnetting to structured cabling and small-business LANs.',
+    desc: 'Support, troubleshooting and network design grounded in Cisco Networking Academy training — from IP addressing and subnetting to small-business LANs.',
     tools: ['Troubleshooting', 'IP addressing', 'LAN design', 'Secure communication'],
     skills: ['Networking'],
   },
 ];
 
 export const ROLE_TIERS = [
-  { id: 'lead', label: 'Lead roles' },
+  { id: 'lead', label: 'Main focus' },
   { id: 'also', label: 'Also take on' },
   { id: 'support', label: 'Can support' },
 ];
@@ -392,7 +390,7 @@ export const SERVICES = ROLES.map((role) => ({
   skills: role.skills,
 }));
 
-export const SERVICES_INTRO = `${ROLES.length} roles I can take on — leading a full-stack or AI build, automating the data and infrastructure around it, and supporting the design, security and network underneath.`;
+export const SERVICES_INTRO = `${ROLES.length} roles I can take on — building full-stack and AI products, automating the data and infrastructure around them, and supporting the design, security and network underneath.`;
 
 /* ------------------------------------------------------------------ */
 /* Projects — `stack` drives both the cards and the stack chart      */
@@ -430,6 +428,8 @@ export const DISCIPLINES = {
   },
 };
 
+/* `role` (optional) says what I built on a team project; the card shows it
+   after the description. A project without `href` shows "Code not public". */
 export const PROJECTS = [
   {
     id: 1,
@@ -438,12 +438,13 @@ export const PROJECTS = [
     imgWidth: 1280,
     imgHeight: 853,
     title: 'SmartAuction B2B',
-    desc: 'A B2B auction platform built for Davis & Shirtliff — live bidding over Socket.IO, server state cached with TanStack Query. Runner-up at the hackathon.',
+    desc: 'A B2B auction platform built at the Davis & Shirtliff hackathon, where the team placed runner-up. Bids update live over Socket.IO and server state is cached with TanStack Query.',
+    role: 'I built the frontend.',
     stack: ['React', 'TypeScript', 'TanStack Query', 'Zustand', 'Socket.IO'],
     href: 'https://auction.dayliff.com/',
     icon: 'fa-solid fa-arrow-up-right-from-square',
     label: 'View SmartAuction live',
-    type: 'Live site',
+    type: 'Hackathon build',
   },
   {
     id: 2,
@@ -451,7 +452,7 @@ export const PROJECTS = [
     imgWidth: 1266,
     imgHeight: 581,
     title: 'KiliPlanner',
-    desc: 'A civic issue-reporting platform for Kilimani Ward. Residents can report local problems with a location and photo, follow the community feed, and support or comment on reports; planners and officials can map, filter, update and export issues. Working prototype: parts of the database schema and access policies still need to catch up with the frontend.',
+    desc: 'A civic issue-reporting map for Kilimani Ward: residents report problems with a location and photo, and planners map, filter, update and export them. A working prototype and Kilimani Urban Hackathon finalist.',
     stack: ['React', 'Supabase', 'Leaflet', 'OpenStreetMap'],
     href: 'https://kiliplanner1.vercel.app/',
     icon: 'fa-solid fa-arrow-up-right-from-square',
@@ -491,7 +492,7 @@ export const PROJECTS = [
     imgWidth: 1280,
     imgHeight: 761,
     title: 'Portfolio Website',
-    desc: 'This site — built from scratch with a hand-written design system, dark mode, and a dependency-free charting layer.',
+    desc: 'This site — built from scratch with a hand-written design system, six colour themes and a printable CV generated from the same data file.',
     stack: ['React', 'Vite', 'JavaScript', 'CSS', 'Framer Motion'],
     href: 'https://github.com/Pinyotimo/Practice-Portfolio-Website',
     icon: 'fa-brands fa-github',
@@ -505,10 +506,10 @@ export const PROJECTS = [
     imgWidth: 1280,
     imgHeight: 853,
     title: 'Employee Management System',
-    desc: 'A lightweight employee and payroll management system for multiple companies. Admins create employee accounts and assign work; employees can clock in only when assigned a task, track breaks and manage profiles, with password hashing and token-based password reset.',
-    stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'PHP sessions', 'JSON file storage'],
+    desc: 'An employee and payroll system for multiple companies. Admins create accounts and assign work; employees clock in only against an assigned task and track breaks.',
+    stack: ['PHP', 'HTML', 'CSS', 'JavaScript'],
     href: 'https://github.com/Pinyotimo/Employee-Management-System',
-    icon: 'fa-solid fa-arrow-up-right-from-square',
+    icon: 'fa-brands fa-github',
     label: 'View Employee Management System on GitHub',
     type: 'Open source',
   },
@@ -518,7 +519,8 @@ export const PROJECTS = [
     imgWidth: 1033,
     imgHeight: 573,
     title: 'Why It Happened',
-    desc: 'An explainable football match-insights engine for the Inside the Game developer hackathon (Microsoft × Premier League). Deterministic rules find key moments and supporting event IDs; an optional LLM narrates the evidence without deciding what happened.',
+    desc: 'An explainable football match-insights engine for the Inside the Game hackathon (Microsoft × Premier League). Deterministic rules find the key moments; an optional LLM narrates the evidence without deciding what happened.',
+    role: 'I built the React frontend.',
     stack: [
       'Python',
       'FastAPI',
@@ -540,21 +542,11 @@ export const PROJECTS = [
     imgWidth: 971,
     imgHeight: 1600,
     title: 'TechWatch',
-    desc: 'A scheduled personal intelligence briefing that collects GitHub activity, technology news, Reddit posts, Nairobi events and watchlist data, then delivers ranked reports and deduplicated alerts by email and Telegram.',
-    stack: [
-      'Python',
-      'GitHub Actions',
-      'GitHub API',
-      'RSS',
-      'Reddit',
-      'yfinance',
-      'Matplotlib',
-      'ReportLab',
-      'Groq',
-    ],
-    href: null,
-    icon: 'fa-solid fa-circle-info',
-    label: 'TechWatch case study',
+    desc: 'A scheduled personal briefing that collects GitHub activity, tech news, Nairobi events and watchlist data. It sends ranked reports and deduplicated alerts by email and Telegram.',
+    stack: ['Python', 'GitHub Actions', 'GitHub API', 'yfinance', 'Matplotlib', 'ReportLab', 'Groq'],
+    href: 'https://github.com/Pinyotimo/tech-radar-agent',
+    icon: 'fa-brands fa-github',
+    label: 'View TechWatch on GitHub',
     type: 'Automation system',
   },
   {
@@ -563,7 +555,8 @@ export const PROJECTS = [
     imgWidth: 995,
     imgHeight: 579,
     title: 'Kubernetes Over-Provisioning FinOps Agent',
-    desc: 'A recommendation-only Kubernetes rightsizing tool that turns historical CPU and memory usage into evidence-backed request proposals, deterministic safety decisions and review-only YAML patches. It never applies changes to a cluster.',
+    desc: 'A recommendation-only Kubernetes rightsizing tool: it turns historical CPU and memory usage into evidence-backed request proposals and review-only YAML patches. It never changes a cluster itself.',
+    role: 'I built the frontend and the API.',
     stack: ['Python', 'FastAPI', 'Pydantic', 'React', 'TypeScript', 'Vite', 'Kubernetes', 'pytest'],
     href: null,
     icon: 'fa-solid fa-circle-info',
@@ -576,7 +569,8 @@ export const PROJECTS = [
     imgWidth: 1017,
     imgHeight: 556,
     title: 'MoveMate Host Edition',
-    desc: 'A rental-turnover assistant built for the Meta AI hackathon. Hosts record property inventory once, then use vision-assisted room scans, cleaner inspections, readiness reports and guest issue guidance with every AI suggestion requiring human confirmation.',
+    desc: 'A rental-turnover assistant for the Meta AI hackathon. Hosts record inventory once, then use vision-assisted room scans and cleaner inspections, with every AI suggestion confirmed by a person.',
+    role: 'I built the frontend.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Vite', 'Docker Compose'],
     href: null,
     icon: 'fa-solid fa-circle-info',
@@ -589,7 +583,7 @@ export const PROJECTS = [
     imgWidth: 1271,
     imgHeight: 586,
     title: 'AI-Powered Event Management System',
-    desc: 'An offline-inclusive event concierge built for the AT Women in Tech Nairobi Hackathon. Africa’s Talking messaging and voice services support SMS or USSD attendee help, organizer operations, and emergency escalation, while the companion site presents M-Pesa registration and QR tickets.',
+    desc: 'An offline-inclusive event concierge for the AT Women in Tech Nairobi Hackathon. Attendees get help by SMS or USSD, organisers can escalate emergencies, and the site takes M-Pesa registration with QR tickets.',
     stack: [
       'React',
       'TypeScript',
@@ -617,7 +611,8 @@ export const PROJECTS = [
     imgWidth: 1259,
     imgHeight: 599,
     title: 'MAVUNO Green Grid',
-    desc: 'A team-of-four agricultural platform prototype for CUK Innovation Week. Its repository combines a React/Vite frontend, Express API, FastAPI/Uvicorn AI service and Oracle-backed Docker Compose stack, with modules for harvest risk, buyer matching and resource allocation. The deployed frontend uses local sample data and is not connected to the Python modules or a live database.',
+    desc: 'A team-of-four agricultural platform prototype for CUK Innovation Week, with modules for harvest risk, buyer matching and resource allocation. The live frontend runs on sample data.',
+    role: 'I built the frontend.',
     stack: [
       'React',
       'JavaScript',
@@ -650,7 +645,7 @@ export const PROJECTS = [
     imgWidth: 1011,
     imgHeight: 545,
     title: 'Real Estate Management System',
-    desc: 'A full-stack property management app with separate admin, agent and tenant workflows. Users browse and search listings, view property media and send inquiries; agents track rent, occupancy, expenses and inquiries while tenants view assigned units and submit complaints or payment information.',
+    desc: 'A full-stack property app with admin, agent and tenant workflows. Visitors search listings and send inquiries; agents track rent, occupancy and expenses.',
     stack: ['React', 'Vite', 'Express', 'MongoDB'],
     href: 'https://github.com/Pinyotimo/Real-Estate-Management-System',
     icon: 'fa-brands fa-github',
@@ -663,7 +658,7 @@ export const PROJECTS = [
     imgWidth: 964,
     imgHeight: 590,
     title: 'ShopKE E-Commerce',
-    desc: 'A full-stack Kenyan e-commerce platform with product, order, payment and refund workflows backed by PostgreSQL. Customers can pay through M-Pesa STK Push via Safaricom Daraja, while Leaflet-powered delivery features calculate location and distance details.',
+    desc: 'A full-stack Kenyan e-commerce platform with orders, payments and refunds on PostgreSQL. Customers pay by M-Pesa STK Push, and delivery distance is worked out on a Leaflet map.',
     stack: [
       'React',
       'TypeScript',
@@ -686,7 +681,7 @@ export const PROJECTS = [
     imgWidth: 1280,
     imgHeight: 720,
     title: 'RehabLoop',
-    desc: 'Built for the ALX x UoN Suluhu AI Hackathon. An AI-assisted rehabilitation prototype — not a medical device. A single camera and MoveNet estimate seated knee-extension keypoints, a deterministic movement engine computes a projected knee-angle trace and repetition events, and an NVIDIA-hosted LLM explains the already-computed numbers for a physiotherapist to review between appointments. A 3D Recovery Twin replays the measured movement plane.',
+    desc: 'An AI-assisted knee-rehab prototype for the ALX x UoN Suluhu AI Hackathon — not a medical device. One camera tracks seated knee extensions, and an LLM explains the computed numbers for a physiotherapist to review.',
     stack: [
       'React',
       'TypeScript',
@@ -709,42 +704,12 @@ export const PROJECTS = [
     type: 'Hackathon build',
   },
   {
-    id: 16,
-    img: '/Images/projects/safaridesk.webp',
-    imgWidth: 1280,
-    imgHeight: 720,
-    title: 'SafariDesk',
-    desc: 'A spec-stage tour-operator booking platform for the Africa’s Talking (AT) Hospitality & Tourism Hackathon (26 Nov 2026, Nairobi Garage) — designed for quoting with park fees, M-Pesa deposits, driver dispatch with overlap detection and SMS/USSD/Voice safety alerts for small Kenyan operators. The Mihon-Community repo currently holds the SRS and guides, with frontend, backend and AI source scaffolds still to fill.',
-    stack: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Tailwind CSS',
-      'shadcn/ui',
-      'TanStack Query',
-      'Zustand',
-      'Recharts',
-      'Socket.IO',
-      'Node.js',
-      'Express',
-      'PostgreSQL',
-      'Africa’s Talking',
-      'M-Pesa Daraja',
-      'OpenAI SDK',
-      'Zod',
-    ],
-    href: 'https://github.com/Mihon-Community/SafariDesk',
-    icon: 'fa-brands fa-github',
-    label: 'View SafariDesk on GitHub',
-    type: 'Hackathon build',
-  },
-  {
     id: 17,
     img: '/Images/projects/mtaalab.webp',
     imgWidth: 1280,
     imgHeight: 720,
     title: 'MtaaLab',
-    desc: 'Built for the AT Hackathon. A simulation-first K–12 learning platform where students explore the fictional Mtoni water-resilience mission, make decisions and see rule-based consequences. FastAPI owns the deterministic simulation on Supabase records, NVIDIA NIM gives bounded dialogue feedback without computing numeric outcomes, and Africa’s Talking provides SMS/USSD participation. Early prototype — the product modules are still stubs.',
+    desc: 'An early simulation-first K–12 learning prototype for the AT Hackathon: students work through a water-resilience mission and see rule-based consequences, with SMS and USSD participation.',
     stack: [
       'React',
       'TypeScript',
@@ -770,7 +735,7 @@ export const PROJECTS = [
     imgWidth: 1280,
     imgHeight: 720,
     title: 'Virtual Plant-Meat Formulator',
-    desc: 'Built for the Hack the Fork Hackathon, Kenya Edition. A monorepo for designing plant-based meat formulations: a Next.js frontend over a FastAPI API, PostgreSQL, Redis and a Celery worker, with Kenya Food Composition Tables 2018 ingredients, a deterministic Decimal nutrition engine, literature-trained texture estimates behind an admin approval flow, HiGHS LP and SLSQP optimisation, and an optional NVIDIA-hosted LLM that explains stored results without producing scientific values.',
+    desc: 'A tool for designing plant-based meat recipes, built for Hack the Fork Kenya. A deterministic nutrition engine and LP optimisation work over Kenyan food-composition data, and an optional LLM explains stored results.',
     stack: [
       'React',
       'Next.js',
@@ -796,25 +761,12 @@ export const PROJECTS = [
     type: 'Hackathon build',
   },
   {
-    id: 19,
-    img: '/Images/projects/fileorg.webp',
-    imgWidth: 1280,
-    imgHeight: 720,
-    title: 'fileorg',
-    desc: 'A planned safe Python CLI for scanning folders, finding exact and near duplicates and old document versions, renaming files by their internal titles and dates, and reclaiming disk space through quarantine-and-undo. This repo is still a first-commit scaffold: the identify, organise, rename and pipeline modules are empty and main.py is the PyCharm sample script, so the CLI itself is not yet in the repo.',
-    stack: ['Python'],
-    href: 'https://github.com/Pinyotimo/fileorg',
-    icon: 'fa-brands fa-github',
-    label: 'View fileorg on GitHub',
-    type: 'Open source',
-  },
-  {
     id: 20,
     img: '/Images/projects/minikv.webp',
     imgWidth: 1280,
     imgHeight: 720,
     title: 'minikv',
-    desc: 'A mini Redis clone in C++17, built to learn how a networked, multi-threaded server fits together: a thread-safe in-memory store with TTL expiry and file persistence, a TCP server speaking a Redis-like line protocol, an HTTP/JSON API, and a React dashboard with live keys, TTL countdowns and a command box. Strings only, no auth, thread-per-client — a learning build, documented as such.',
+    desc: 'A mini Redis clone in C++17, built to learn how a networked, multi-threaded server fits together: TTL expiry, file persistence, a TCP and HTTP API, and a React dashboard. A learning build, documented as such.',
     stack: ['C++', 'React', 'TypeScript', 'Vite'],
     href: 'https://github.com/Pinyotimo/minikv',
     icon: 'fa-brands fa-github',
@@ -839,7 +791,7 @@ export const PROJECT_STACK_ROWS = PROJECTS.map((project) => {
 /* ------------------------------------------------------------------ */
 
 /* `project` must match a PROJECTS title (case-insensitive) — the tab pulls
-   the stack and live link from there. Placed entries carry a `result` and
+   the stack and live link from there — unless `listed: false`. Placed entries carry a `result` and
    dates; they also appear in EXPERIENCE as awards, so they're written once. */
 /* `org` is the host shown on the hackathon cards: a react-icons mark
    (`icon`, optional brand `color`), or `initials`. Add `logo: '/Images/logos/x.svg'`
@@ -872,7 +824,7 @@ export const HACKATHONS = [
   {
     id: 3,
     event: 'Microsoft × Premier League Hackathon',
-    org: { name: 'Microsoft × Premier League', icon: 'fa-brands fa-microsoft', color: '#00A4EF' },
+    org: { name: 'Microsoft × Premier League', initials: 'MS' },
     project: 'Why It Happened',
     desc: 'Built an explainable football match-insights engine that links every narrative to deterministic match evidence.',
   },
@@ -886,7 +838,7 @@ export const HACKATHONS = [
   {
     id: 5,
     event: 'Meta AI hackathon',
-    org: { name: 'Meta', icon: 'fa-brands fa-meta', color: '#0866FF' },
+    org: { name: 'Meta', initials: 'Meta' },
     project: 'MoveMate Host Edition',
     desc: 'Built a rental-turnover assistant using vision-assisted inventory scans, cleaner inspections and human-reviewed guest issue guidance.',
   },
@@ -916,6 +868,8 @@ export const HACKATHONS = [
     event: 'Africa’s Talking Hospitality & Tourism Hackathon',
     org: { name: 'Africa’s Talking', initials: 'AT' },
     project: 'SafariDesk',
+    /* Spec-stage only, so it has no card on the Projects page yet. */
+    listed: false,
     desc: 'Specified a tour-operator booking platform covering quoting, M-Pesa deposits, driver dispatch and SMS/USSD/Voice safety alerts; the repo holds the SRS, guides and scaffolds.',
   },
   {
@@ -935,8 +889,8 @@ export const HACKATHONS = [
 ];
 
 /* Roles and engagements. `highlights` are the bullet points shown on the
-   timeline cards and the CV. */
-const POSITIONS = [
+   timeline cards and the CV; `link` (optional) points to the work. */
+export const POSITIONS = [
   {
     id: 'gaotek',
     kind: 'work',
@@ -961,6 +915,7 @@ const POSITIONS = [
     end: '2025-12',
     role: 'Freelance Web Developer',
     company: 'Property Hub Website',
+    link: 'https://github.com/Pinyotimo/property-hub',
     highlights: [
       'Designed and developed a responsive property website.',
       'Improved website accessibility and user experience.',
@@ -1007,7 +962,7 @@ export const EDUCATION = [
     title: 'AI for Software Development Training',
     institution: 'Moringa School',
     area: 'Data & AI',
-    link: '/Images/Moringa AI course certificate.pdf',
+    link: '/certificates/moringa-ai-for-software-development.pdf',
   },
   {
     kind: 'training',
@@ -1019,20 +974,12 @@ export const EDUCATION = [
   },
   {
     kind: 'training',
-    icon: 'fa-solid fa-network-wired',
-    label: 'Sep 2025 – Jan 2026',
-    title: 'Huawei Certified ICT Associate (HCIA)',
-    institution: 'Huawei Kenya',
-    link: null,
-  },
-  {
-    kind: 'training',
     icon: 'fa-solid fa-shield-halved',
     label: 'Sep – Dec 2024',
     title: 'Digital Safety & Security Awareness',
     institution: 'Cisco Networking Academy',
     area: 'Cybersecurity',
-    link: '/Images/Digital_Safety_and_Security_Awareness_certificate_steveotieno2012005-gmail-com_2726ea6b-fe42-4882-9c63-3cf4db38f68d.pdf',
+    link: '/certificates/cisco-digital-safety-and-security-awareness.pdf',
   },
   {
     kind: 'training',
@@ -1041,7 +988,7 @@ export const EDUCATION = [
     title: 'Aspire Leaders Program',
     institution: 'Aspire Institute',
     area: 'Leadership',
-    link: '/Images/Aspire Institute Badge.pdf',
+    link: '/certificates/aspire-leaders-program.pdf',
   },
   {
     kind: 'degree',
@@ -1056,44 +1003,44 @@ export const EDUCATION = [
 export const CERTIFICATIONS = [
   {
     label: 'Networking',
-    text: 'Network Technician Career Path',
-    link: '/Images/Network_Technician_Career_Path_certificate_steveotieno2012005-gmail-com_533a845c-5571-4797-b1d4-96ac69b89c91 (1).pdf',
+    text: 'Networking Essentials — Cisco Networking Academy',
+    link: '/certificates/cisco-networking-essentials.pdf',
     area: 'Networking',
   },
   {
     label: 'Cybersecurity',
     text: 'Commonwealth Introduction to Cybersecurity',
-    link: '/Images/Common Wealth Introduction to Cybersecurity Cert.pdf',
+    link: '/certificates/commonwealth-introduction-to-cybersecurity.pdf',
     area: 'Cybersecurity',
   },
   {
     label: 'Data Analytics',
     text: 'Data Analytics Certificate',
-    link: '/Images/Data Analytics Certificate.pdf',
+    link: '/certificates/ict-authority-data-analytics.pdf',
     area: 'Data & AI',
   },
   {
     label: 'Digital Literacy',
     text: 'Disinformation and Misinformation Certification',
-    link: '/Images/Disinformation Misinformation Certification.pdf',
+    link: '/certificates/disinformation-and-misinformation.pdf',
     area: 'Digital skills',
   },
   {
     label: 'Digital Skills',
     text: 'DDCN Certificate',
-    link: '/Images/DDCN cert.pdf',
+    link: '/certificates/ddcn-certificate.pdf',
     area: 'Digital skills',
   },
   {
     label: 'Learn-A-Thon 2025',
     text: 'Learn-A-Thon Certificate',
-    link: '/Images/Learn-A-Thon_2025_certificate_steveotieno2012005-gmail-com_.pdf',
+    link: '/certificates/learn-a-thon-2025.pdf',
     area: 'Digital skills',
   },
   {
     label: 'Gen AI Hackathon',
     text: 'Gen AI Hackathon Certificate',
-    link: '/Images/GEN AI Hackathon Certificate.pdf',
+    link: '/certificates/gen-ai-hackathon.pdf',
     area: 'Data & AI',
   },
 ];
@@ -1194,7 +1141,7 @@ export const SKILLS = [
     group: 'infra',
     tools: ['Connectivity', 'Troubleshooting', 'IP addressing', 'LAN design', 'Secure communication'],
     evidence: [],
-    cert: 'Network Technician Career Path',
+    cert: 'Networking Essentials — Cisco Networking Academy',
   },
   {
     title: 'Cybersecurity Basics',
@@ -1221,18 +1168,11 @@ export const SKILLS = [
     tools: ['Design systems', 'Accessibility', 'Motion', 'shadcn/ui'],
     evidence: ['Tailwind CSS', 'shadcn/ui'],
   },
-  {
-    title: 'Virtual Assistance',
-    desc: 'Supporting digital workflows — research, scheduling, documentation and online task management.',
-    icon: 'fa-solid fa-headset',
-    group: 'craft',
-    tools: ['Research', 'Scheduling', 'Documentation'],
-    evidence: [],
-  },
 ];
 
-/* Self-assessed proficiency, 1–5. Labelled as self-assessed on the chart so
-   it is never mistaken for a measured or certified result. */
+/* Self-assessed proficiency, 1–5, shown as words (LEVEL_LABELS) rather than
+   a score, so it is never mistaken for a measured or certified result. */
+export const LEVEL_LABELS = { 3: 'Working knowledge', 4: 'Confident', 5: 'Strongest' };
 export const PROFICIENCY = [
   {
     heading: 'Frontend & UI',
@@ -1290,10 +1230,6 @@ export const SOCIAL_LINKS = [
   { id: 'linkedin', href: 'https://www.linkedin.com/in/stephen-oduor-8817992b9', icon: 'fa-brands fa-linkedin', label: 'LinkedIn' },
   { id: 'github', href: 'https://github.com/Pinyotimo', icon: 'fa-brands fa-github', label: 'GitHub' },
   { id: 'twitter', href: 'https://twitter.com/Pinyotimoburu', icon: 'fa-brands fa-twitter', label: 'X / Twitter' },
-  { id: 'facebook', href: 'https://www.facebook.com/Steve%20Otieno', icon: 'fa-brands fa-facebook', label: 'Facebook' },
-  { id: 'instagram', href: 'https://www.instagram.com/steveotieno858/', icon: 'fa-brands fa-instagram', label: 'Instagram' },
-  { id: 'tiktok', href: 'https://www.tiktok.com/@otieno_oduor1', icon: 'fa-brands fa-tiktok', label: 'TikTok' },
-  { id: 'reddit', href: 'https://www.reddit.com/user/Pinyotimoburu', icon: 'fa-brands fa-reddit', label: 'Reddit' },
 ];
 
 export const CONTACT_DETAILS = [
@@ -1340,8 +1276,6 @@ export const CV = {
     'Adaptability',
     'Critical thinking',
   ],
-  references: [
-    { name: 'Charles Jeckton', role: 'Software Developer — Craft Silicon', email: 'charlesjeckton8986@gmail.com' },
-    { name: 'Paul Omoro', role: 'Headteacher — Kanyaboli School', email: 'paulomoro67@gmail.com' },
-  ],
+  /* Referees' contact details stay off the public page. */
+  references: 'Available on request.',
 };

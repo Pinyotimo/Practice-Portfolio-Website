@@ -20,7 +20,7 @@
 - **Home** — introduction, a lazy-loaded 3D hero scene and a marquee of every tool I use
 - **About** — tabs for skills, core technologies, self-assessed proficiency, experience, education and hobbies
 - **Impact** — charts built from the same records: experience timeline, where each project's stack sits, certificates by area
-- **Services** and **Projects** — what I take on, and 20 projects with live links or case studies
+- **Services** and **Projects** — what I take on, and 18 projects with live links or code
 - **Contact** — details, social links and a FormSubmit contact form
 - **`/cv`** — a printable CV generated from the same data; *Download PDF* prints it to two A4 pages
 - Six colour themes, keyboard-accessible tabs, and reduced-motion support
@@ -38,7 +38,7 @@ All content lives in [`my-portfolio/src/data/portfolio.js`](my-portfolio/src/dat
 | Projects | `PROJECTS` — `stack` uses `TECH` names |
 | Roles and hackathons | `ROLES`, `HACKATHONS` (placed hackathons become timeline awards) |
 | Education and certificates | `EDUCATION`, `CERTIFICATIONS` |
-| CV-only content | `CV` (headline, chosen projects, soft skills, references) |
+| CV-only content | `CV` (headline, chosen projects, soft skills, references note) |
 
 Derived automatically, never hand-edited: the hero tool marquee, the stack chart, project counts on skills and tools, the experience timeline's awards, the `<head>` title, description, Open Graph and JSON-LD tags, the pre-paint theme map, `robots.txt` and `sitemap.xml`.
 
@@ -82,3 +82,7 @@ my-portfolio/
 ## License
 
 This project is available for learning, practice, and portfolio inspiration.
+
+### Certificates
+
+Certificate PDFs live in `public/certificates/` with short lowercase names. Old `/Images/…` certificate links redirect there (see `vercel.json`).

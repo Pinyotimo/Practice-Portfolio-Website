@@ -31,7 +31,7 @@ export default function Projects() {
   );
 
   return (
-    <main className="overflow-x-hidden bg-eldec-light">
+    <main className="overflow-x-hidden bg-brand-light">
       <PageHero
         eyebrow="Portfolio"
         title="Projects"
@@ -49,8 +49,8 @@ export default function Projects() {
                 onClick={() => setFilter(item.key)}
                 className={`rounded-full border px-4 py-2 font-sans text-sm uppercase tracking-wide transition ${
                   filter === item.key
-                    ? 'border-eldec-accent bg-eldec-accent text-white'
-                    : 'border-eldec-line bg-white text-eldec-deep hover:border-eldec-accent hover:text-eldec-accent'
+                    ? 'border-brand-accent bg-brand-accent text-white'
+                    : 'border-brand-line bg-white text-brand-deep hover:border-brand-accent hover:text-brand-accent'
                 }`}
               >
                 {item.label}
@@ -69,7 +69,7 @@ export default function Projects() {
       </section>
 
       {/* Hackathons live on the Experience page */}
-      <section className="bg-eldec-deep py-20 text-white">
+      <section className="bg-brand-deep py-20 text-white">
         <div className="container-page flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <SectionHeading

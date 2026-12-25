@@ -54,14 +54,14 @@ export default function Navbar() {
             aria-label={`${SITE.name} — home`}
           >
             <span
-              className="flex h-12 w-12 items-center justify-center rounded-xl bg-eldec-accent font-heading text-xl font-bold text-white"
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-accent font-heading text-xl font-bold text-white"
               aria-hidden="true"
             >
               SO
             </span>
             <span className="hidden flex-col leading-tight sm:flex">
-              <span className="font-heading text-lg font-bold text-eldec-deep">{SITE.name}</span>
-              <span className="font-sans text-xs uppercase tracking-widest text-eldec-muted">
+              <span className="font-heading text-lg font-bold text-brand-deep">{SITE.name}</span>
+              <span className="font-sans text-xs uppercase tracking-widest text-brand-muted">
                 {SITE.role}
               </span>
             </span>
@@ -75,7 +75,7 @@ export default function Navbar() {
                 end={link.end}
                 className={({ isActive }) =>
                   `group relative px-3 py-2 font-sans text-sm uppercase tracking-wide transition-colors xl:px-4 ${
-                    isActive ? 'text-eldec-accent' : 'text-eldec-deep hover:text-eldec-accent'
+                    isActive ? 'text-brand-accent' : 'text-brand-deep hover:text-brand-accent'
                   }`
                 }
               >
@@ -84,7 +84,7 @@ export default function Navbar() {
                     {link.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 bottom-0 xl:inset-x-4 h-0.5 origin-left bg-eldec-accent transition-transform duration-300 group-hover:scale-x-100 ${
+                      className={`absolute inset-x-3 bottom-0 xl:inset-x-4 h-0.5 origin-left bg-brand-accent transition-transform duration-300 group-hover:scale-x-100 ${
                         isActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
@@ -97,7 +97,7 @@ export default function Navbar() {
             </div>
             <Link
               to="/contact"
-              className="ml-2 rounded-lg bg-eldec-accent px-6 py-2.5 font-sans text-sm uppercase tracking-wide text-white transition hover:bg-eldec-accent-dark hover:shadow-lg hover:shadow-eldec-accent/30 active:scale-95"
+              className="ml-2 rounded-lg bg-brand-accent px-6 py-2.5 font-sans text-sm uppercase tracking-wide text-white transition hover:bg-brand-accent-dark hover:shadow-lg hover:shadow-brand-accent/30 active:scale-95"
             >
               Get in Touch
             </Link>
@@ -105,7 +105,7 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-eldec-accent/30 lg:hidden"
+            className="flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-brand-accent/30 lg:hidden"
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? 'Close navigation' : 'Open navigation'}
             aria-expanded={open}
@@ -113,17 +113,17 @@ export default function Navbar() {
           >
             <span
               className={`h-0.5 w-6 transition-all duration-300 ${
-                open ? 'translate-y-2 rotate-45 bg-eldec-accent' : 'bg-eldec-deep'
+                open ? 'translate-y-2 rotate-45 bg-brand-accent' : 'bg-brand-deep'
               }`}
             />
             <span
               className={`h-0.5 w-6 transition-all duration-300 ${
-                open ? 'opacity-0' : 'bg-eldec-deep'
+                open ? 'opacity-0' : 'bg-brand-deep'
               }`}
             />
             <span
               className={`h-0.5 w-6 transition-all duration-300 ${
-                open ? '-translate-y-2 -rotate-45 bg-eldec-accent' : 'bg-eldec-deep'
+                open ? '-translate-y-2 -rotate-45 bg-brand-accent' : 'bg-brand-deep'
               }`}
             />
           </button>
@@ -132,7 +132,7 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-eldec-deep/40 backdrop-blur-sm transition-opacity duration-500 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-brand-deep/40 backdrop-blur-sm transition-opacity duration-500 lg:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={() => setOpen(false)}
@@ -160,8 +160,8 @@ export default function Navbar() {
                   to={link.to}
                   end={link.end}
                   className={({ isActive }) =>
-                    `block border-b border-eldec-line py-4 font-heading text-2xl font-bold ${
-                      isActive ? 'text-eldec-accent' : 'text-eldec-deep'
+                    `block border-b border-brand-line py-3 font-heading text-xl font-bold ${
+                      isActive ? 'text-brand-accent' : 'text-brand-deep'
                     }`
                   }
                 >
@@ -172,21 +172,21 @@ export default function Navbar() {
           </ul>
           <Link
             to="/contact"
-            className="mt-8 block rounded-lg bg-eldec-accent px-6 py-3 text-center font-sans text-sm uppercase tracking-wide text-white"
+            className="my-6 block rounded-lg bg-brand-accent px-6 py-3 text-center font-sans text-sm uppercase tracking-wide text-white"
           >
             Get in Touch
           </Link>
         </nav>
-        <div className="border-t border-eldec-line px-8 py-5">
-          <p className="mb-3 font-sans text-xs uppercase tracking-widest text-eldec-muted">Theme</p>
+        <div className="border-t border-brand-line px-8 py-5">
+          <p className="mb-3 font-sans text-xs uppercase tracking-widest text-brand-muted">Theme</p>
           <ThemePicker variant="inline" />
         </div>
-        <div className="space-y-1 border-t border-eldec-line px-8 py-6 font-sans text-sm text-eldec-muted">
-          <a className="block hover:text-eldec-accent" href={`mailto:${SITE.email}`}>
+        <div className="space-y-1 border-t border-brand-line px-8 py-6 font-sans text-sm text-brand-muted">
+          <a className="block hover:text-brand-accent" href={`mailto:${SITE.email}`}>
             {SITE.email}
           </a>
           {PHONE && (
-            <a className="block hover:text-eldec-accent" href={PHONE.href}>
+            <a className="block hover:text-brand-accent" href={PHONE.href}>
               {PHONE.value}
             </a>
           )}
